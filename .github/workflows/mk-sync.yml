@@ -13,12 +13,14 @@ jobs:
       - name: sync assets and app
         run: |
           set -e
-          git clone --depth 1 https://github.com/abdallhnasser342-coder/abset-teflak.git /tmp/src
-          mkdir -p assets
-          cp /tmp/src/*.webp assets/ 2>/dev/null || true
-          cp /tmp/src/*.mp3 assets/ 2>/dev/null || true
-          if [ -f mk-app-new.js ]; then mv mk-app-new.js app.js; fi
-          if [ -f mk-sw-new.js ]; then mv mk-sw-new.js sw.js; fi
+          if [ ! -d assets ] || [ -z "$(ls assets 2>/dev/null)" ]; then
+            git clone --depth 1 https://github.com/abdallhnasser342-coder/abset-teflak.git /tmp/src
+            mkdir -p assets
+            cp /tmp/src/*.webp assets/ 2>/dev/null || true
+            cp /tmp/src/*.mp3 assets/ 2>/dev/null || true
+          fi
+          for f in mk-app-*.js; do if [ -f "$f" ]; then mv "$f" app.js; fi; done
+          for f in mk-sw-*.js; do if [ -f "$f" ]; then mv "$f" sw.js; fi; done
           rm -f appx.js swx.js probe.txt
           sed -i 's#https://abdallhnasser342-coder.github.io/abset-teflak/#assets/#' data.js
           git config user.name "mk-bot"
