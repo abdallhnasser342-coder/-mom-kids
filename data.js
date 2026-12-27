@@ -1,6 +1,6 @@
 /* MOM-KIDS data — built from the app assets; art and recordings are the licensed originals. */
 window.MK_DATA = {
- "assetBase": "https://abdallhnasser342-coder.github.io/abset-teflak/",
+ "assetBase": "assets/",
  "letters": [
   {
    "l": "أ",

@@ -87,6 +87,9 @@ function go(name, arg){
   });
   window.scrollTo(0,0);
   try { if (RENDER[name]) RENDER[name](arg); } catch(e){ console.error(e); }
+  if (S.user && ENT_SCREENS.indexOf(name) >= 0) {
+    refreshEnts(function(){ try { if (RENDER[name]) RENDER[name](arg); } catch(e){} });
+  }
   renderBar();
   var t = document.title; document.title = t.split('|')[0] + '| MOM-KIDS';
 }
@@ -145,6 +148,14 @@ function has(key){
   return false;
 }
 function isFreeStory(id){ return (D.freeStories||[]).indexOf(id) >= 0; }
+var ENT_SCREENS = ['stories','letters','games','coloring','mystory','account','store'];
+var lastEnts = 0;
+function refreshEnts(cb){
+  if (!SB.ready || !S.user) { if (cb) cb(); return; }
+  if (Date.now() - lastEnts < 20000) { if (cb) cb(); return; }
+  lastEnts = Date.now();
+  loadAccount().then(function(){ if (cb) cb(); });
+}
 
 /* ---------- account data ---------- */
 function loadAccount(){
@@ -594,43 +605,62 @@ var WORLDS = {
     'العجوز قال: ربنا يخليك يا {name}، انت ولد محترم.',
     '{name} حسّ إنه كبير، ورجع يلعب وهو مبسوط.' ]}
 };
+var myRequests = [];
 RENDER.mystory = function(){
   var box = $('#myStoryBox'); if (!box) return;
-  var mine = LS.get('mystories', []);
-  var html = '<div class="notice">ميزة مدفوعة (200 جنيه مرة واحدة): بنعمل قصة من 6 صفحات باسم طفلك، ونحفظها في حسابك.</div>';
+  var html = '<div class="notice">قصة باسم طفلك (200 جنيه): بتكتب اسم الطفل وعمره والعالم اللي يحبه، والقصة بتتكتب لطفلك وبتوصلك هنا على حسابك.</div>';
   if (!has('personal_story')) {
-    html += '<div class="panel"><h3>قصة باسم طفلك</h3><p>اكتب اسم الطفل واختار العالم، وهنعمل قصة باسمه تقدر تقراها له كل يوم.</p><button class="btn primary wide" onclick="MK.buy(\'personal_story\')">اشتري (200 ج)</button></div>';
-  } else {
-    html += '<div class="panel"><label>اسم الطفل</label><input id="psName" class="field" maxlength="20" placeholder="مثال: ياسين">'+
-      '<label>عالم القصة</label><select id="psWorld" class="field">'+Object.keys(WORLDS).map(function(k){ return '<option value="'+k+'">'+WORLDS[k].emoji+' '+WORLDS[k].name+'</option>'; }).join('')+'</select>'+
-      '<button class="btn primary wide" onclick="MK.makeStory()">✨ اعمل القصة</button></div>';
+    html += '<div class="panel"><h3>قصة باسم طفلك</h3><p>قصة مكتوبة لطفلك: هو بطلها باسمه، والعالم اللي بيحبه.</p><button class="btn primary wide" onclick="MK.buy(\'personal_story\')">اشتري (200 ج)</button></div>';
+    box.innerHTML = html; return;
   }
-  if (mine.length) {
-    html += '<h2>قصصك</h2>' + mine.map(function(s,i){
-      return '<div class="panel"><h3>'+esc(s.title)+'</h3><button class="btn sm primary" onclick="MK.readMyStory('+i+')">اقرأ</button> <button class="btn sm" onclick="MK.delMyStory('+i+')">حذف</button></div>';
-    }).join('');
-  }
+  html += '<div class="panel"><h3>اطلب القصة</h3>'+
+    '<label>اسم الطفل</label><input id="psName" class="field" maxlength="20" placeholder="مثال: ياسين">'+
+    '<label>عمر الطفل</label><input id="psAge" class="field" maxlength="12" placeholder="مثال: 4 سنين">'+
+    '<label>عالم القصة</label><select id="psWorld" class="field">'+
+      Object.keys(WORLDS).map(function(k){ return '<option value="'+k+'">'+WORLDS[k].emoji+' '+WORLDS[k].name+'</option>'; }).join('')+
+      '<option value="free">حاجة تانية (اكتبها في الملاحظات)</option></select>'+
+    '<label>حاجات تحبها في القصة (اختياري)</label><textarea id="psNotes" class="field" maxlength="400" placeholder="مثال: بيحب القطط، عايزين قصة عن المشاركة"></textarea>'+
+    '<button class="btn primary wide" onclick="MK.requestStory()">ابعت الطلب</button></div>';
+  html += '<h2>طلباتي</h2><div id="myReqBox" class="panel"><p class="muted">بيتحمّل…</p></div>';
   box.innerHTML = html;
+  loadStoryRequests();
 };
-function makeStory(){
+function loadStoryRequests(){
+  var el = document.getElementById('myReqBox'); if (!el) return;
+  if (!SB.ready || !S.user) { el.innerHTML = '<p class="muted">محتاج تسجل دخول.</p>'; return; }
+  SB.table('mk_story_requests?user_id=eq.'+S.user.id+'&select=id,child_name,child_age,world,status,story,created_at&order=created_at.desc&limit=20')
+    .then(function(rows){
+      myRequests = rows || [];
+      if (!myRequests.length) { el.innerHTML = '<p class="muted">مفيش طلبات بعد.</p>'; return; }
+      el.innerHTML = myRequests.map(function(r,i){
+        var st = r.status === 'delivered' ? 'جاهزة ✅' : (r.status === 'writing' ? 'بتتكتب' : (r.status === 'canceled' ? 'ملغية' : 'واصلة، مستنية الكتابة'));
+        return '<div class="orderrow"><span><b>'+esc(r.child_name)+'</b><br><span class="small">'+esc(st)+'</span></span>'+
+          (r.status === 'delivered' ? '<button class="btn sm primary" onclick="MK.readRequest('+i+')">اقرأ</button>' : '')+'</div>';
+      }).join('');
+    })
+    .catch(function(e){ el.innerHTML = '<p class="muted">'+esc(e.message)+'</p>'; });
+}
+function requestStory(){
   var name = ($('#psName') && $('#psName').value || '').trim();
-  var w = ($('#psWorld') && $('#psWorld').value) || 'sea';
-  if (name.length < 2) { toast('اكتب اسم الطفل الأول'); return; }
-  var W = WORLDS[w];
-  var pages = W.pages.map(function(t){ return t.replace(/\{name\}/g, name); });
-  var st = { title: name + ' و' + W.name, pages: pages, world: w, at: Date.now() };
-  var mine = LS.get('mystories', []); mine.unshift(st); LS.set('mystories', mine);
-  award('ps:'+name+':'+w, 10);
-  go('mystory');
-  readMyStory(0);
+  var age = ($('#psAge') && $('#psAge').value || '').trim();
+  var world = ($('#psWorld') && $('#psWorld').value) || 'sea';
+  var notes = ($('#psNotes') && $('#psNotes').value || '').trim();
+  if (name.length < 2) { toast('اكتب اسم الطفل'); return; }
+  if (!SB.ready || !S.user) { toast('محتاج تسجل دخول الأول'); return; }
+  var btn = document.querySelector('#myStoryBox .btn.primary');
+  if (btn) { btn.disabled = true; btn.textContent = 'بيبعت…'; }
+  SB.req('/rest/v1/mk_story_requests', { method:'POST', prefer:'return=minimal',
+      body: { user_id: S.user.id, child_name: name, child_age: age, world: world, notes: notes } })
+    .then(function(){ toast('الطلب وصل. بنكتب القصة وهتلاقيها هنا على حسابك.'); RENDER.mystory(); })
+    .catch(function(e){ toast('ما وصلش: ' + e.message); if (btn) { btn.disabled = false; btn.textContent = 'ابعت الطلب'; } });
 }
-function readMyStory(i){
-  var mine = LS.get('mystories', []); var st = mine[i]; if (!st) return;
+function readRequest(i){
+  var r = myRequests[i]; if (!r || !r.story) return;
   var box = $('#myStoryBox'); if (!box) return;
-  var pages = st.pages.map(function(t){ return '<div class="panel"><p style="font-size:17px">'+esc(t)+'</p></div>'; }).join('');
-  box.innerHTML = '<button class="btn sm" onclick="MK.go(\'mystory\')">← رجوع</button><h2>'+esc(st.title)+'</h2>'+pages;
+  var pages = (r.story.pages || []).map(function(t){ return '<div class="panel"><p style="font-size:17px">'+esc(t)+'</p></div>'; }).join('');
+  box.innerHTML = '<button class="btn sm" onclick="MK.go(\'mystory\')">← رجوع</button><h2>'+esc(r.child_name)+'</h2>'+pages;
 }
-function delMyStory(i){ var m = LS.get('mystories', []); m.splice(i,1); LS.set('mystories', m); go('mystory'); }
+
 
 /* ================= FAVORITES + SEARCH ================= */
 function toggleFav(id){
@@ -817,18 +847,35 @@ var authMode = 'signin';
 RENDER.auth = function(){
   var box = $('#authBox'); if (!box) return;
   if (!SB.ready) { box.innerHTML = '<h1>الحساب</h1><div class="panel">قاعدة البيانات مش متصلة.</div>'; return; }
-  if (S.user) { go('account'); return; }
-  box.innerHTML = '<button class="btn sm" onclick="MK.go(\'account\')">← رجوع</button>'+
-    '<h1>'+(authMode==='signin'?'تسجيل الدخول':'حساب جديد')+'</h1>'+
-    '<div class="panel">'+
-    (authMode==='signup' ? '<label>الاسم</label><input id="auName" class="field" placeholder="اسمك">' : '')+
-    '<label>البريد الإلكتروني</label><input id="auEmail" class="field" type="email" inputmode="email" placeholder="name@mail.com">'+
-    '<label>كلمة السر</label><input id="auPass" class="field" type="password" placeholder="6 حروف على الأقل">'+
-    '<button class="btn primary wide" onclick="MK.doAuth()">'+(authMode==='signin'?'دخول':'إنشاء الحساب')+'</button>'+
-    '<p class="small" style="margin-top:10px">'+(authMode==='signin'?'معندكش حساب؟':'عندك حساب؟')+
-    ' <a href="#" onclick="MK.toggleAuth();return false">'+(authMode==='signin'?'اعمل حساب':'سجّل دخول')+'</a></p>'+
-    '<p class="small">بياناتك محفوظة في قاعدة البيانات ومحمية: كل حساب بيشوف بياناته بس.</p>'+
-    '</div>';
+  if (S.user && authMode !== 'reset') { go('account'); return; }
+  var head = authMode==='signup' ? 'حساب جديد' : (authMode==='forgot' ? 'نسيت كلمة السر' : (authMode==='reset' ? 'كلمة سر جديدة' : 'تسجيل الدخول'));
+  var body = '';
+  if (authMode==='signup') {
+    body = '<label>الاسم</label><input id="auName" class="field" placeholder="اسمك">'+
+      '<label>البريد الإلكتروني</label><input id="auEmail" class="field" type="email" inputmode="email" placeholder="name@mail.com">'+
+      '<label>كلمة السر</label><input id="auPass" class="field" type="password" placeholder="6 حروف على الأقل">'+
+      '<button class="btn primary wide" onclick="MK.doAuth()">إنشاء الحساب</button>'+
+      '<p class="small" style="margin-top:10px">عندك حساب؟ <a href="#" onclick="MK.setAuth(\'signin\');return false">سجّل دخول</a></p>';
+  } else if (authMode==='signin') {
+    body = '<label>البريد الإلكتروني</label><input id="auEmail" class="field" type="email" inputmode="email" placeholder="name@mail.com">'+
+      '<label>كلمة السر</label><input id="auPass" class="field" type="password" placeholder="كلمة السر">'+
+      '<button class="btn primary wide" onclick="MK.doAuth()">دخول</button>'+
+      '<p class="small" style="margin-top:10px">معندكش حساب؟ <a href="#" onclick="MK.setAuth(\'signup\');return false">اعمل حساب</a></p>'+
+      '<p class="small"><a href="#" onclick="MK.setAuth(\'forgot\');return false">نسيت كلمة السر؟</a></p>';
+  } else if (authMode==='forgot') {
+    body = '<p class="small">اكتب بريدك وهنبعتلك لينك تغيّر منه كلمة السر.</p>'+
+      '<label>البريد الإلكتروني</label><input id="auEmail" class="field" type="email" inputmode="email" placeholder="name@mail.com">'+
+      '<button class="btn primary wide" onclick="MK.doForgot()">ابعت لينك الاسترجاع</button>'+
+      '<p class="small" style="margin-top:10px"><a href="#" onclick="MK.setAuth(\'signin\');return false">رجوع للدخول</a></p>';
+  } else {
+    body = '<p class="small">اختار كلمة سر جديدة لحسابك.</p>'+
+      '<label>كلمة السر الجديدة</label><input id="auPass" class="field" type="password" placeholder="6 حروف على الأقل">'+
+      '<label>تأكيد كلمة السر</label><input id="auPass2" class="field" type="password" placeholder="نفس كلمة السر">'+
+      '<button class="btn primary wide" onclick="MK.doReset()">احفظ كلمة السر</button>';
+  }
+  box.innerHTML = '<button class="btn sm" onclick="MK.go(\'account\')">← رجوع</button><h1>'+head+'</h1>'+
+    '<div class="panel">'+body+
+    '<p class="small">بياناتك محفوظة في قاعدة البيانات ومحمية: كل حساب بيشوف بياناته بس.</p></div>';
 };
 function doAuth(){
   var email = ($('#auEmail') && $('#auEmail').value || '').trim();
@@ -848,6 +895,31 @@ function doAuth(){
     toast('ما نجحش: ' + e.message);
     if (btn) { btn.disabled = false; btn.textContent = authMode==='signin'?'دخول':'إنشاء الحساب'; }
   });
+}
+function doForgot(){
+  var email = ($('#auEmail') && $('#auEmail').value || '').trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('اكتب بريد إلكتروني صحيح'); return; }
+  var btn = document.querySelector('#authBox .btn.primary');
+  if (btn) { btn.disabled = true; btn.textContent = 'بيبعت…'; }
+  SB.req('/auth/v1/recover', { method:'POST', body:{ email: email } })
+    .then(function(){
+      authMode = 'signin'; RENDER.auth();
+      toast('بعتنالك لينك على '+email+' — افتحه من الإيميل وغيّر كلمة السر.');
+    })
+    .catch(function(e){
+      if (btn) { btn.disabled = false; btn.textContent = 'ابعت لينك الاسترجاع'; }
+      toast('ما اتبعتش: ' + e.message);
+    });
+}
+function doReset(){
+  var p1 = (document.getElementById('auPass')||{}).value || '';
+  var p2 = (document.getElementById('auPass2')||{}).value || '';
+  if (p1.length < 6) { toast('كلمة السر 6 حروف على الأقل'); return; }
+  if (p1 !== p2) { toast('كلمتين السر مش زي بعض'); return; }
+  SB.req('/auth/v1/user', { method:'PUT', body:{ password: p1 } })
+    .then(function(){ authMode = 'signin'; return loadAccount(); })
+    .then(function(){ try { history.replaceState(null,'',location.pathname); } catch(e){} go('account'); toast('كلمة السر اتغيرت، انت داخل دلوقتي.'); })
+    .catch(function(e){ toast('ما اتغيرتش: ' + e.message); });
 }
 function logout(){ SB.signOut().then(function(){ S.user=null; S.profile=null; S.ents={}; go('account'); }); }
 
@@ -950,7 +1022,9 @@ RENDER.admin = function(){
   }
   box.innerHTML = '<button class="btn sm" onclick="MK.go(\'account\')">← حسابي</button><h1>🛠️ إدارة الطلبات</h1>'+
     '<div class="notice">كل طلب جاي من الموقع بيتسجل هنا. راجع التحويل على أورنج كاش، وبعدها دوس «تأكيد» عشان الباقة تتفتح على حساب صاحب الطلب.</div>'+
-    '<div class="panel" id="adminOrders"><p class="muted">بيتحمّل…</p></div>';
+    '<div class="panel" id="adminOrders"><p class="muted">بيتحمّل…</p></div>'+
+    '<h2>طلبات القصص المخصصة</h2>'+
+    '<div class="panel" id="adminStories"><p class="muted">بيتحمّل…</p></div>';
   SB.table('mk_orders?select=id,ref,email,total,status,created_at,items,note&order=created_at.desc&limit=50')
     .then(function(rows){
       var el = document.getElementById('adminOrders'); if (!el) return;
@@ -968,10 +1042,46 @@ RENDER.admin = function(){
       }).join('');
     })
     .catch(function(e){ var el=document.getElementById('adminOrders'); if (el) el.innerHTML = '<p class="muted">'+esc(e.message)+'</p>'; });
+  loadAdminStories();
 };
+function loadAdminStories(){
+  var el = document.getElementById('adminStories'); if (!el) return;
+  SB.table('mk_story_requests?select=id,email,child_name,child_age,world,notes,status,story,created_at&order=created_at.desc&limit=50')
+    .then(function(rows){
+      if (!rows || !rows.length) { el.innerHTML = '<p class="muted">مفيش طلبات قصص.</p>'; return; }
+      el.innerHTML = rows.map(function(r){
+        var when = new Date(r.created_at).toLocaleString('ar-EG');
+        var pages = r.story && r.story.pages ? r.story.pages.join('\n\n') : '';
+        var st = r.status === 'delivered' ? 'اتسلمت' : (r.status === 'writing' ? 'بتتكتب' : 'جديدة');
+        return '<div style="border-bottom:1px solid var(--line);padding:10px 0">'+
+          '<div class="row tight" style="justify-content:space-between"><b>'+esc(r.child_name)+'</b><span class="status '+esc(r.status)+'">'+esc(st)+'</span></div>'+
+          '<div class="small">'+esc(r.child_age||'')+' · '+esc(r.world||'')+' · '+esc(r.email||'')+' · '+esc(when)+'</div>'+
+          (r.notes ? '<div class="small">ملاحظات: '+esc(r.notes)+'</div>' : '')+
+          '<textarea class="field" id="storyPages-'+r.id+'" placeholder="اكتب صفحات القصة هنا، كل صفحة وبينها سطر فاضي">'+esc(pages)+'</textarea>'+
+          '<div class="row tight"><button class="btn sm green" onclick="MK.deliverStory(\''+r.id+'\')">✅ سلّم القصة</button>'+
+          '<button class="btn sm" onclick="MK.storyMark(\''+r.id+'\',\'writing\')">قيد الكتابة</button></div>'+
+          '</div>';
+      }).join('');
+    })
+    .catch(function(e){ el.innerHTML = '<p class="muted">'+esc(e.message)+'</p>'; });
+}
+function deliverStory(id){
+  var ta = document.getElementById('storyPages-'+id);
+  var raw = (ta && ta.value || '').trim();
+  if (raw.length < 30) { toast('اكتب صفحات القصة الأول'); return; }
+  var pages = raw.split(/\n\s*\n/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length; });
+  SB.rpc('mk_story_deliver', { p_request: id, p_pages: pages })
+    .then(function(){ toast('القصة اتسلمت ووصلت لحساب صاحبها'); loadAdminStories(); })
+    .catch(function(e){ toast('ما اتسلمتش: ' + e.message); });
+}
+function storyMark(id, st){
+  SB.rpc('mk_story_status', { p_request: id, p_status: st })
+    .then(function(){ loadAdminStories(); })
+    .catch(function(e){ toast(e.message); });
+}
 function adminAct(id, ok){
   SB.rpc('mk_confirm_order', { p_order: id, p_ok: ok })
-    .then(function(){ toast(ok?'اتأكد واتفتحت الباقة':'اترفض'); RENDER.admin(); })
+    .then(function(){ toast(ok?'اتأكد واتفتحت الباقة':'اترفض'); lastEnts = 0; loadAccount().then(function(){ RENDER.admin(); }); })
     .catch(function(e){ toast('ما نفذش: ' + e.message); });
 }
 
@@ -1042,9 +1152,13 @@ MK.createOrder = createOrder;
 MK.markTransfer = markTransfer;
 MK.renderSearch = renderSearch;
 MK.toggleFav = toggleFav;
-MK.makeStory = makeStory;
-MK.readMyStory = readMyStory;
-MK.delMyStory = delMyStory;
+MK.requestStory = requestStory;
+MK.readRequest = readRequest;
+MK.deliverStory = deliverStory;
+MK.storyMark = storyMark;
+MK.doForgot = doForgot;
+MK.doReset = doReset;
+MK.setAuth = function(m){ authMode = m; RENDER.auth(); };
 MK.doAuth = doAuth;
 MK.toggleAuth = function(){ authMode = authMode === 'signin' ? 'signup' : 'signin'; RENDER.auth(); };
 MK.logout = logout;
@@ -1057,9 +1171,26 @@ MK.loadOrders = loadOrders;
 /* ================= INIT ================= */
 SB.init();
 if (CFG.payNumber) {} else { CFG.payNumber = ''; }
+/* password-recovery link: #access_token=...&type=recovery */
+(function(){
+  var h = location.hash || '';
+  if (h.indexOf('access_token=') >= 0 && h.indexOf('type=recovery') >= 0) {
+    var q = {};
+    h.replace(/^#/, '').split('&').forEach(function(kv){ var p = kv.split('='); q[p[0]] = decodeURIComponent(p[1]||''); });
+    if (q.access_token) {
+      SB.save({ access_token: q.access_token, refresh_token: q.refresh_token || '', expires_at: Math.floor(Date.now()/1000) + 3600 });
+      authMode = 'reset';
+    }
+  }
+})();
 loadAccount().then(function(){
+  if (authMode === 'reset') { go('auth'); return; }
   var h = (location.hash||'').replace('#','');
   go(SCREENS.indexOf(h) >= 0 ? h : 'home');
+});
+window.addEventListener('hashchange', function(){
+  var h = (location.hash||'').replace('#','');
+  if (SCREENS.indexOf(h) >= 0) go(h);
 });
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });

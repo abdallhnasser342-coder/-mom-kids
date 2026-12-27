@@ -1,5 +1,5 @@
 /* MOM-KIDS service worker */
-var V = 'mk-v1';
+var V = 'mk-v3';
 var SHELL = ['./','index.html','app.css','app.js','data.js','config.js','manifest.webmanifest','icon-192.png','icon-512.png','amiri-quran.woff2'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(V).then(function(c){ return c.addAll(SHELL).catch(function(){}); }).then(function(){ return self.skipWaiting(); }));
