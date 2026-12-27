@@ -1,0 +1,28 @@
+name: mk-sync
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "!contains(github.event.head_commit.message, '[skip-sync]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: sync assets and app
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/abdallhnasser342-coder/abset-teflak.git /tmp/src
+          mkdir -p assets
+          cp /tmp/src/*.webp assets/ 2>/dev/null || true
+          cp /tmp/src/*.mp3 assets/ 2>/dev/null || true
+          if [ -f mk-app-new.js ]; then mv mk-app-new.js app.js; fi
+          if [ -f mk-sw-new.js ]; then mv mk-sw-new.js sw.js; fi
+          rm -f appx.js swx.js probe.txt
+          sed -i 's#https://abdallhnasser342-coder.github.io/abset-teflak/#assets/#' data.js
+          git config user.name "mk-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "sync assets and app [skip-sync]" || echo "nothing to commit"
+          git push
