@@ -170,6 +170,10 @@ function loadAccount(){
   if (!SB.ready || !SB.session) { S.user=null; S.profile=null; S.ents={}; return Promise.resolve(); }
   return SB.refresh().then(function(){
     if (!SB.session) { S.user=null; return; }
+    if (!SB.session.user) {
+      /* a recovery-link session arrives without the user object: fetch it once */
+      return SB.req('/auth/v1/user').then(function(u){ SB.session.user = u; SB.save(SB.session); return loadAccount(); });
+    }
     S.user = SB.session.user;
     return Promise.all([
       SB.table('mk_profiles?id=eq.'+S.user.id+'&select=id,email,name,is_admin,points'),
