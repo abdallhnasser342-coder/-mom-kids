@@ -27,12 +27,20 @@ var SB = {
     var h = { 'apikey': this.key, 'Content-Type': 'application/json' };
     h['Authorization'] = 'Bearer ' + ((opts.token) || (this.session && this.session.access_token) || this.key);
     if (opts.prefer) h['Prefer'] = opts.prefer;
-    return fetch(this.url + path, { method: opts.method||'GET', headers: h, body: opts.body? JSON.stringify(opts.body): undefined })
-      .then(function(r){ return r.text().then(function(t){
+    var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 15000) : null;
+    var init = { method: opts.method||'GET', headers: h, body: opts.body? JSON.stringify(opts.body): undefined };
+    if (ctl) init.signal = ctl.signal;
+    return fetch(this.url + path, init)
+      .then(function(r){ if (timer) clearTimeout(timer); return r.text().then(function(t){
         var j = null; try { j = t? JSON.parse(t): null; } catch(e){ j = t; }
         if (!r.ok) { var msg = (j && (j.message || j.msg || j.error_description || j.error)) || ('HTTP '+r.status); throw new Error(msg); }
         return j;
-      }); });
+      }); })
+      .catch(function(e){
+        if (timer) clearTimeout(timer);
+        throw new Error(e && e.name === 'AbortError' ? 'الاتصال بطيء، جرّب تاني' : (e && e.message) || 'network');
+      });
   },
   signUp: function(email, pass, name){
     var self = this;
@@ -888,9 +896,8 @@ function doAuth(){
   var p = authMode === 'signin' ? SB.signIn(email, pass) : SB.signUp(email, pass, name || email.split('@')[0]);
   p.then(function(){
     if (!SB.session) throw new Error('الحساب اتعمل. سجّل دخول.');
-    return loadAccount();
-  }).then(function(){
     go('account');
+    return loadAccount().then(function(){ if (S.screen === 'account') RENDER.account(); });
   }).catch(function(e){
     toast('ما نجحش: ' + e.message);
     if (btn) { btn.disabled = false; btn.textContent = authMode==='signin'?'دخول':'إنشاء الحساب'; }
