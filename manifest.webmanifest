@@ -1,0 +1,18 @@
+{
+  "name": "MOM-KIDS | عالم الأم والطفل",
+  "short_name": "MOM-KIDS",
+  "description": "قصص مصوّرة، حروف بأصوات حقيقية، ألعاب ذكاء، قرآن وأذكار، وتلوين — من الولادة حتى 8 سنوات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf7",
+  "theme_color": "#fffaf7",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

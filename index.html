@@ -2,343 +2,226 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff8f5">
-<meta name="description" content="MOM-KIDS منصة عربية للتعلم والمرح للأم والطفل">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffaf7">
+<meta name="description" content="MOM-KIDS: قصص مصوّرة، حروف بأصوات حقيقية، ألعاب ذكاء، قرآن وأذكار، وتلوين — من الولادة حتى 8 سنوات.">
+<meta name="google-adsense-account" content="ca-pub-1117863644994792">
 <title>MOM-KIDS | عالم الأم والطفل</title>
-<style>
-:root{--bg:#fffaf7;--paper:#fff;--ink:#393344;--muted:#82798b;--pink:#f5afbf;--pink2:#fff0f3;--purple:#a995d5;--purple2:#f2edfb;--green:#9bc9ae;--green2:#edf7f0;--gold:#f1d58c;--line:#f0e7e9;--shadow:0 8px 25px #49344b10}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.nav{max-width:1150px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.logo{font-size:22px;font-weight:900;color:#98759f}.logo small{display:block;font-size:10px;color:var(--muted);font-weight:400}.navright{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.btn{padding:9px 14px;border-radius:13px;background:var(--pink2);color:#744d60;font-weight:bold}.primary{background:var(--purple);color:white}.green{background:var(--green2);color:#376b4c}.dark{background:var(--ink);color:white}.gold{background:#fff5dc;color:#85651e}.danger{background:#fff0f0;color:#a33}.btn:disabled{opacity:.45;cursor:not-allowed}
-.wrap{max-width:1150px;margin:auto;padding:20px 16px}.page{display:none;min-height:60vh}.page.active{display:block}.hero{background:linear-gradient(120deg,#ffe9ee,#f1eafd 55%,#e6f4eb);border-radius:27px;padding:30px;display:grid;grid-template-columns:1.3fr .7fr;gap:15px;align-items:center}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.4;margin:8px 0}.hero p{color:#685f70}.heroart{text-align:center;font-size:85px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:27px 0 13px}.sectionhead h2{margin:0;font-size:21px}.muted{color:var(--muted);font-size:13px}.tag{display:inline-block;background:var(--green2);color:#467354;border-radius:30px;padding:3px 10px;font-size:11px}.locked{background:#fff5e5;color:#956b28}.search,.field{width:100%;border:1px solid var(--line);background:white;padding:12px 14px;border-radius:13px;margin:7px 0 12px;outline-color:var(--purple)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.cat{background:white;border:1px solid var(--line);border-radius:17px;padding:13px 7px;text-align:center;box-shadow:var(--shadow)}.cat span{display:block;font-size:30px}.cat b{font-size:12px}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:var(--shadow)}.cardicon{height:70px;border-radius:15px;background:var(--pink2);display:grid;place-items:center;font-size:35px}.card h3{margin:8px 0 3px;font-size:17px}.card p{font-size:13px;color:var(--muted);margin:3px 0 10px}.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.price{font-weight:bold;color:#98739e}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{text-align:center;background:white;border:1px solid var(--line);border-radius:16px;padding:13px}.stat strong{display:block;font-size:23px;color:#9574a0}.bar{height:10px;border-radius:20px;background:#eee8f1;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:20px}.notice{background:#fff7e8;color:#805f2d;border-radius:13px;padding:12px;font-size:13px}.chapter{border-bottom:1px solid var(--line);padding:12px 0}.chapter:last-child{border:0}.empty{text-align:center;color:var(--muted);padding:20px}.back{margin-bottom:12px}
-footer{margin-top:45px;background:#f4eff5;text-align:center;padding:25px 15px}.footlinks{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.footlinks button{background:none;text-decoration:underline;color:#75647b;font-size:13px}
-.modalbg{display:none;position:fixed;inset:0;background:#21172b99;z-index:40;align-items:center;justify-content:center;padding:14px}.modalbg.show{display:flex}.modal{background:white;border-radius:21px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}.modal h2{margin-top:0}.option{display:block;width:100%;text-align:right;padding:11px;border:1px solid var(--line);border-radius:12px;background:white;margin:7px 0}.option:hover{background:var(--purple2)}.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:15px auto}.memory button{height:65px;background:#f4edfb;border:1px solid #e5d9f3;border-radius:12px;font-size:25px}.memory button.open{background:#eaf6ed}
-textarea.field{min-height:90px;resize:vertical}label{font-size:13px;font-weight:bold}.small{font-size:12px;color:var(--muted)}.pill{border-radius:30px;padding:4px 10px;background:#f4effa;font-size:12px}
-@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.categories{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr;text-align:center;padding:23px 16px}.heroart{font-size:65px}.statgrid{grid-template-columns:repeat(2,1fr)}.nav{align-items:flex-start}.logo{font-size:18px}.navright .btn{font-size:11px;padding:7px 9px}}
-@media(max-width:390px){.grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}}
-</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preload" href="amiri-quran.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
+
 <header><div class="nav">
-<a class="logo" href="#" onclick="go('home');return false">MOM-KIDS<small>عالم الأم والطفل</small></a>
-<div class="navright"><button class="btn" onclick="go('search')">⌕ بحث</button><button class="btn" onclick="parentGate('dashboard')">لوحة ولي الأمر</button><button class="btn primary" onclick="go('account')">حسابي</button></div>
+  <a class="logo" href="#" onclick="MK.go('home');return false">MOM-KIDS<small>عالم الأم والطفل</small></a>
+  <div class="navright">
+    <button class="btn sm" onclick="MK.go('search')" aria-label="بحث">⌕</button>
+    <button class="btn sm" onclick="MK.parentGate('parent')">👤 ولي الأمر</button>
+    <button class="btn sm primary" onclick="MK.go('account')">حسابي</button>
+  </div>
 </div></header>
+
 <main class="wrap">
-<section id="home" class="page active">
-<div class="hero"><div><span class="tag">من الولادة حتى 8 سنوات</span><h1>نتعلم ونلعب ونكبر معًا 💗</h1><p>منصة عربية تجمع القصص وألعاب الذكاء والتعلم المبكر والقرآن والأخلاق وأنشطة الأم في مكان واحد.</p><button class="btn primary" onclick="go('sections')">اكتشف الأقسام</button></div><div class="heroart">👩‍👧‍👦📚</div></div>
-<div class="sectionhead"><h2>ابدأ حسب عمر طفلك</h2><span class="muted" id="ageLabel">لم يتم اختيار العمر</span></div>
-<div class="row"><select id="childAge" class="field" onchange="setAge(this.value)"><option value="">اختار عمر الطفل</option><option value="0">من الولادة إلى سنة</option><option value="1">من سنة إلى سنتين</option><option value="2">من 2 إلى 4 سنوات</option><option value="4">من 4 إلى 6 سنوات</option><option value="6">من 6 إلى 8 سنوات</option></select><button class="btn green" onclick="go('dashboard')">متابعة تقدم الطفل</button></div>
-<input class="search" id="homeSearch" placeholder="ابحث عن قصة أو لعبة أو نشاط..." oninput="renderProducts()">
-<div class="sectionhead"><h2>أقسام MOM-KIDS</h2></div>
-<div class="categories" id="sections">
-<button class="cat" onclick="go('games')"><span>🧠</span><b>ألعاب الذكاء</b></button><button class="cat" onclick="go('stories')"><span>📚</span><b>القصص</b></button><button class="cat" onclick="go('myStory')"><span>✨</span><b>قصتي باسمي</b></button><button class="cat" onclick="go('coloring')"><span>🎨</span><b>التلوين</b></button><button class="cat" onclick="go('learning')"><span>🔤</span><b>التعليم</b></button><button class="cat" onclick="go('quran')"><span>📖</span><b>القرآن الكريم</b></button><button class="cat" onclick="go('hadith')"><span>🌙</span><b>الأحاديث</b></button><button class="cat" onclick="go('ethics')"><span>💚</span><b>الأخلاق</b></button><button class="cat" onclick="go('literature')"><span>✍️</span><b>الأدب العربي</b></button><button class="cat" onclick="go('mother')"><span>🤱</span><b>ركن الأم</b></button><button class="cat" onclick="go('favorites')"><span>❤️</span><b>المفضلة</b></button>
-</div>
-<div class="sectionhead"><h2>محتوى مقترح</h2><span class="muted">مجاني ومدفوع</span></div><div id="productGrid" class="grid"></div>
-<div class="sectionhead"><h2>إنجازات طفلك</h2></div><div class="panel"><div class="row"><div><b id="homePoints">0 نقطة</b><p class="muted">اجمع النقاط مع كل نشاط</p></div><button class="btn gold" onclick="go('dashboard')">عرض الإنجازات</button></div><div class="bar"><i id="homeProgress" style="width:0%"></i></div></div>
+
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="big">👩‍👧‍👦</div>
+    <h1>نتعلم ونلعب ونكبر مع بعض 💗</h1>
+    <p>قصص مصوّرة بصوت وصور، حروف بأصوات حيوانات حقيقية، ألعاب ذكاء، قرآن وأذكار، وتلوين — من الولادة حتى 8 سنوات.</p>
+    <button class="btn primary" onclick="MK.go('stories')">📚 ابدأ بقصة</button>
+  </div>
+  <h2>ابدأ حسب عمر طفلك</h2>
+  <select id="ageSel" class="field" onchange="MK.setAge(this.value)">
+    <option value="">اختار عمر الطفل</option>
+    <option value="0">من الولادة إلى سنة</option>
+    <option value="1">من سنة إلى سنتين</option>
+    <option value="2">من 2 إلى 4 سنوات</option>
+    <option value="4">من 4 إلى 6 سنوات</option>
+    <option value="6">من 6 إلى 8 سنوات</option>
+  </select>
+  <div id="ageHint" class="notice" style="display:none"></div>
+  <h2>أقسام المنصة</h2>
+  <div class="cats" id="homeCats"></div>
+  <h2>مجاني الآن</h2>
+  <div class="grid" id="homeFree"></div>
+  <div class="panel">
+    <div class="row tight"><b id="homePoints">0 نقطة</b><span class="small">اجمع النقاط مع كل نشاط</span></div>
+    <div class="row" style="margin-top:8px"><button class="btn green" onclick="MK.parentGate('parent')">لوحة ولي الأمر</button><button class="btn gold" onclick="MK.go('store')">الباقات والأسعار</button></div>
+  </div>
 </section>
 
-<section id="sections" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>كل الأقسام</h1><div class="categories"><button class="cat" onclick="go('games')"><span>🧠</span><b>ألعاب الذكاء</b></button><button class="cat" onclick="go('stories')"><span>📚</span><b>القصص</b></button><button class="cat" onclick="go('myStory')"><span>✨</span><b>قصتي باسمي</b></button><button class="cat" onclick="go('coloring')"><span>🎨</span><b>التلوين</b></button><button class="cat" onclick="go('learning')"><span>🔤</span><b>التعليم</b></button><button class="cat" onclick="go('quran')"><span>📖</span><b>القرآن</b></button><button class="cat" onclick="go('hadith')"><span>🌙</span><b>الأحاديث</b></button><button class="cat" onclick="go('ethics')"><span>💚</span><b>الأخلاق</b></button><button class="cat" onclick="go('literature')"><span>✍️</span><b>الأدب</b></button><button class="cat" onclick="go('mother')"><span>🤱</span><b>ركن الأم</b></button></div></section>
-
-<section id="search" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>البحث في المنصة</h1><input class="search" id="searchPage" placeholder="اكتب كلمة البحث..." oninput="renderSearch()"><div id="searchResults" class="grid"></div></section>
-
-<section id="games" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>🧠 ألعاب الذكاء</h1><p class="muted">اختر تحديًا، وأكمل النشاط لجمع النقاط.</p><div class="grid">
-<div class="card"><div class="cardicon">🃏</div><h3>لعبة الذاكرة</h3><p>اعثر على الأزواج المتشابهة.</p><button class="btn primary" onclick="memoryGame()">ابدأ</button></div>
-<div class="card"><div class="cardicon">🔍</div><h3>اختبار التفكير</h3><p>أسئلة متنوعة تناسب الأطفال.</p><button class="btn primary" onclick="quizGame()">ابدأ</button></div>
-<div class="card"><div class="cardicon">🔢</div><h3>أكمل النمط</h3><p>اختر الرقم التالي في السلسلة.</p><button class="btn primary" onclick="patternGame()">ابدأ</button></div></div><div id="gameBox" class="panel" style="margin-top:15px">اختار لعبة للبدء.</div><h2 style="margin-top:20px">20 تحديًا إضافيًا</h2><div id="gameActivities" class="grid"></div></section>
-
-<section id="stories" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>📚 مكتبة القصص</h1><p class="muted">قصص تربوية بفصول وعبر وأسئلة للتفكير.</p><div id="storyGrid" class="grid"></div><div id="storyReader" class="panel" style="display:none;margin-top:15px"></div></section>
-
-<section id="myStory" class="page">
-<button class="btn back" onclick="go('home')">← الرئيسية</button>
-<h1>✨ اصنع قصة طفلك الخاصة</h1>
-<p class="muted">ميزة مدفوعة: اكتب اسم الطفل واختر عالم القصة، وسيظهر اسمه بطلًا داخل قصة مخصصة.</p>
-<div class="notice">القصص تُنشأ داخل الموقع من قوالب قصصية معدّة مسبقًا وتُخصص بالاسم والاختيارات؛ لا تحتاج إنترنت، وليست توليدًا مفتوحًا بالذكاء الاصطناعي.</div>
-<div class="panel">
-<label>اسم الطفل</label><input id="storyChildName" class="field" maxlength="24" placeholder="مثال: ياسين">
-<div class="row"><div><label>العمر</label><select id="storyChildAge" class="field"><option value="3">3-4 سنوات</option><option value="5" selected>5-6 سنوات</option><option value="7">7-8 سنوات</option></select></div>
-<div><label>نوع القصة</label><select id="storyGenre" class="field"><option value="adventure">مغامرة واكتشاف</option><option value="kindness">الأخلاق ومساعدة الآخرين</option><option value="science">العلوم والفضاء</option><option value="animals">عالم الحيوانات</option><option value="faith">قيم إيمانية وسلوك طيب</option></select></div></div>
-<div class="row"><div><label>صفة البطل</label><select id="storyTrait" class="field"><option value="brave">شجاع</option><option value="clever">ذكي</option><option value="kind">طيب القلب</option><option value="curious">فضولي ويحب الاكتشاف</option></select></div>
-<div><label>طول القصة</label><select id="storyLength" class="field"><option value="short">قصة قصيرة</option><option value="medium" selected>قصة متوسطة</option><option value="long">قصة طويلة من 5 فصول</option><option value="premium">إصدار فاخر من 10 فصول</option></select></div></div>
-<label>اسم صديق أو شخصية إضافية (اختياري)</label><input id="storyFriend" class="field" maxlength="24" placeholder="مثال: مريم">
-<button class="btn primary" onclick="startPersonalStoryPurchase()">🔒 اطلب قصتي باسمي</button><p class="small">الأسعار: قصيرة 49 جنيهًا، متوسطة 79 جنيهًا، طويلة 129 جنيهًا، إصدار فاخر 10 فصول 179 جنيهًا.</p>
-</div>
-<div id="personalStoryResult" class="panel" style="display:none;margin-top:14px"></div>
-<div class="panel" style="margin-top:14px"><h3>📚 قصصي المحفوظة</h3><div id="savedStoriesList">لم تحفظ قصصًا بعد.</div></div>
+<section id="search" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>البحث</h1>
+  <input id="searchInput" class="field" placeholder="اكتب اسم قصة أو حرف أو نشاط" oninput="MK.renderSearch()">
+  <div id="searchResults" class="grid"></div>
 </section>
-<section id="coloring" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>🎨 التلوين والرسم</h1><div class="panel"><p>ارسم مع طفلك، واختار اللون المناسب.</p><canvas id="canvas" width="720" height="360" style="width:100%;height:auto;border:2px dashed #e8dce9;border-radius:14px;touch-action:none"></canvas><div class="row"><input type="color" id="paintColor" value="#e78ca9"><button class="btn" onclick="clearCanvas()">مسح</button><button class="btn green" onclick="saveCanvas()">حفظ الرسمة</button></div></div><h2>20 فكرة للتلوين والرسم</h2><div id="coloringActivities" class="grid"></div></section>
 
-<section id="learning" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>🔤 التعليم المبكر</h1><div class="grid" id="learningGrid"></div><div id="learningBox" class="panel" style="margin-top:15px">اختار درسًا.</div><h2 style="margin-top:20px">20 درسًا تعليميًا</h2><div id="learningExtra" class="grid"></div></section>
+<section id="letters" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>🔤 الحروف العربية</h1>
+  <p class="muted">دوس على أي حرف تشوف شكله واسمه وكلمته. الحروف اللي عندها تسجيل حقيقي فيها زرار صوت.</p>
+  <div class="lettergrid" id="letterGrid"></div>
+  <div class="notice">الحروف كلها مفتوحة. <b>الكتابة بإيد الطفل</b> جوه باقة التعلم المبكر — أول 3 حروف تجربة مجانية.</div>
+</section>
 
-<section id="quran" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>📖 القرآن الكريم <span class="tag">مجاني دائمًا</span></h1><div class="notice"><b>القرآن الكريم مجاني بالكامل.</b><br>يُعرض نص السور من مصدر رقمي للقرآن عند توفر الإنترنت. راجع المصحف المعتمد والمعلم المتقن في التلاوة والحفظ.</div><label>ابحث عن سورة</label><input id="quranSearch" class="field" placeholder="اكتب اسم السورة أو رقمها" oninput="filterSurahs()"><div id="surahGrid" class="grid" style="margin-top:14px"></div><div id="quranBox" class="panel" style="margin-top:15px">اختر سورة لعرض آياتها.</div></section>
+<section id="letter" class="screen"><div id="letterBox"></div></section>
 
-<section id="hadith" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>🌙 20 حديثًا نبويًا</h1><div class="notice">أحاديث مختارة من مصادر حديثية معروفة، مع ذكر المصدر. قد يختلف ترقيم الحديث بين الطبعات والمواقع.</div><div id="hadithGrid" class="grid"></div></section>
+<section id="animals" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>🐾 أصوات الحيوانات</h1>
+  <p class="muted">تسجيلات حقيقية للحيوانات، مجانية بالكامل. اللي مفيش له تسجيل موثّق مفيش له زرار صوت.</p>
+  <div class="grid" id="animalGrid"></div>
+  <button class="btn sm" onclick="MK.go('credits')" style="margin-top:12px">مصادر التسجيلات</button>
+</section>
 
-<section id="ethics" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>💚 الأخلاق والسلوك</h1><div class="grid" id="ethicsGrid"></div><div id="ethicsBox" class="panel" style="margin-top:15px">اختار موضوعًا.</div><h2 style="margin-top:20px">20 موقفًا لتعلم الأخلاق</h2><div id="ethicsExtra" class="grid"></div></section>
+<section id="stories" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>📚 مكتبة القصص</h1>
+  <p class="muted">30 قصة، كل صفحة فيها صورة. 3 قصص مجانية بالكامل.</p>
+  <div class="grid" id="storyGrid"></div>
+</section>
 
-<section id="literature" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>✍️ الأدب العربي</h1><div class="grid" id="literatureGrid"></div><div id="literatureBox" class="panel" style="margin-top:15px">اختار نشاطًا.</div><h2 style="margin-top:20px">20 نشاطًا للغة العربية</h2><div id="literatureExtra" class="grid"></div></section>
+<section id="story" class="screen"><div id="storyBox"></div></section>
 
-<section id="mother" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>🤱 ركن الأم</h1><div class="grid" id="motherGrid"></div><h2 style="margin-top:20px">20 نشاطًا للأم والطفل</h2><div id="motherExtra" class="grid"></div></section>
+<section id="games" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>🧠 ألعاب الذكاء</h1>
+  <div id="gameBox" class="panel">اختار لعبة من تحت.</div>
+  <div class="grid" id="gameGrid"></div>
+</section>
 
-<section id="favorites" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>❤️ المفضلة</h1><div id="favoritesGrid" class="grid"></div></section>
+<section id="coloring" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>🎨 التلوين</h1>
+  <div class="row tight" id="colorTemplates" style="margin-bottom:8px"></div>
+  <div class="canvasbox"><canvas id="canvas" width="720" height="720"></canvas></div>
+  <div class="swatches" id="swatches"></div>
+  <div class="row"><button class="btn green" onclick="MK.saveCanvas()">💾 احفظ اللوحة</button><button class="btn" onclick="MK.clearCanvas()">🧽 مسح</button></div>
+</section>
 
-<section id="dashboard" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>🌟 تقدم طفلك</h1><div class="panel"><div class="row"><div><label>اسم الطفل (اختياري)</label><input id="kidName" class="field" placeholder="اسم مستعار أو اسم الطفل"></div><div><label>العمر</label><select id="dashAge" class="field" onchange="setAge(this.value)"><option value="">اختر</option><option value="0">0-1 سنة</option><option value="1">1-2 سنة</option><option value="2">2-4 سنوات</option><option value="4">4-6 سنوات</option><option value="6">6-8 سنوات</option></select></div></div><button class="btn primary" onclick="saveChild()">حفظ بيانات العرض</button></div><div class="statgrid" style="margin-top:14px"><div class="stat"><strong id="points">0</strong><span class="small">النقاط</span></div><div class="stat"><strong id="activities">0</strong><span class="small">الأنشطة</span></div><div class="stat"><strong id="favoritesCount">0</strong><span class="small">المفضلة</span></div><div class="stat"><strong id="badgeCount">0</strong><span class="small">الشارات</span></div></div><div class="panel" style="margin-top:14px"><h3>مستوى التعلم</h3><div class="bar"><i id="progressBar" style="width:0%"></i></div><p id="progressText" class="muted">ابدأ نشاطًا لجمع النقاط.</p><h3>الشارات</h3><div id="badges" class="row"></div></div><div class="panel" style="margin-top:14px"><h3>سجل الأنشطة</h3><div id="activityLog"></div></div></section>
+<section id="quran" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>📖 القرآن الكريم <span class="tag">مجاني دائمًا</span></h1>
+  <input id="quranSearch" class="field" placeholder="ابحث باسم السورة أو رقمها" oninput="MK.filterSurahs()">
+  <div class="surahlist" id="surahList"></div>
+  <div id="quranBox" class="panel" style="display:none"></div>
+</section>
 
-<section id="account" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>👤 حساب الأسرة</h1><div class="panel"><p>هذه النسخة تحفظ إعدادات التجربة على الجهاز فقط. لا يوجد تسجيل دخول حقيقي حتى ربط قاعدة البيانات.</p><button class="btn primary" onclick="parentGate('dashboard')">لوحة تقدم الطفل</button> <button class="btn" onclick="ownerGate()">إدارة المحتوى</button> <button class="btn" onclick="go('orders')">طلباتي</button></div></section>
+<section id="athkar" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>🌙 أذكار وأحاديث <span class="tag">مجاني دائمًا</span></h1>
+  <div id="athkarList"></div>
+</section>
 
-<section id="orders" class="page"><button class="btn back" onclick="go('account')">← رجوع</button><h1>📦 طلباتي</h1><div id="ordersList" class="panel"></div></section>
+<section id="ethics" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>💚 الأخلاق</h1>
+  <div class="grid" id="ethicsGrid"></div>
+</section>
 
-<section id="admin" class="page"><button class="btn back" onclick="go('account')">← رجوع</button><h1>🛠️ لوحة إدارة المحتوى</h1><div class="notice">لوحة تجريبية محلية. أي تعديل هنا يظهر على نفس الجهاز فقط، وليست إدارة آمنة للموقع المنشور.</div><div class="panel" style="margin-top:12px"><h3>إضافة محتوى / منتج</h3><label>اسم المحتوى</label><input id="newName" class="field" placeholder="اسم المنتج"><label>وصف المحتوى</label><textarea id="newDesc" class="field" placeholder="وصف مختصر"></textarea><div class="row"><div><label>القسم</label><select id="newCat" class="field"><option value="games">ألعاب الذكاء</option><option value="stories">القصص</option><option value="learning">التعليم</option><option value="mother">ركن الأم</option></select></div><div><label>السعر بالجنيه (0 مجاني)</label><input id="newPrice" class="field" type="number" min="0" value="0"></div></div><button class="btn primary" onclick="addProduct()">إضافة المحتوى</button></div><div class="panel" style="margin-top:12px"><h3>المحتوى المضاف</h3><div id="adminProducts"></div><h3>طلبات الشراء المسجلة على الجهاز</h3><div id="adminOrders"></div></div></section>
+<section id="literature" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>✍️ الأدب العربي</h1>
+  <div class="grid" id="litGrid"></div>
+</section>
 
-<section id="about" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><div class="panel"><h1>من نحن</h1><p>MOM-KIDS منصة عربية تهتم بتقديم محتوى تعليمي وترفيهي للأم والطفل، وتشمل القصص والألعاب والأنشطة والتعلم المبكر والمحتوى التربوي.</p></div></section>
-<section id="terms" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><div class="panel"><h1>الشروط والأحكام</h1><ol><li>يستخدم ولي الأمر المنصة ويشرف على الطفل.</li><li>المحتوى التعليمي للتثقيف ولا يغني عن المختصين.</li><li>لا يتم تفعيل المشتريات إلا بعد مراجعة الدفع واعتماد الطلب.</li><li>يمنع نسخ المحتوى أو إعادة بيعه دون إذن.</li><li>قد تتغير الخدمات والمحتويات مع تطوير المنصة.</li></ol></div></section>
-<section id="privacy" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><div class="panel"><h1>سياسة الخصوصية</h1><p>نحاول تقليل البيانات المطلوبة، ولا نطلب صور الأطفال أو موقعهم الجغرافي. هذه النسخة تحفظ بيانات التقدم والطلبات محليًا على الجهاز. عند إضافة قاعدة بيانات سنوضح البيانات التي يتم جمعها وسبب استخدامها وآلية حذفها وحمايتها. لا تشارك كلمات مرور أو أرقامًا سرية أو رموز OTP.</p></div></section>
-<section id="contact" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><div class="panel"><h1>اتصل بنا</h1><p>للاستفسارات والملاحظات:</p><a class="btn green" href="https://wa.me/201208485732" target="_blank" rel="noopener">تواصل عبر واتساب</a><p class="small">01208485732</p></div></section>
-<section id="faq" class="page"><button class="btn back" onclick="go('home')">← الرئيسية</button><h1>❓ الأسئلة الشائعة</h1><div class="panel"><h3>هل المحتوى مناسب لكل الأعمار؟</h3><p>اختار عمر الطفل لعرض توصيات مناسبة، ويظل إشراف ولي الأمر ضروريًا.</p><hr><h3>هل الدفع الإلكتروني متاح؟</h3><p>النسخة الحالية تسجل طلبًا تجريبيًا ولا تتحقق من التحويل تلقائيًا.</p><hr><h3>هل يوجد حساب حقيقي؟</h3><p>ليس بعد؛ سيتم بناء الحسابات والمزامنة عند ربط قاعدة البيانات.</p></div></section>
+<section id="mother" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>🤱 ركن الأم</h1>
+  <div id="motherList"></div>
+  <div id="adMother"></div>
+</section>
+
+<section id="mystory" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>✨ قصة باسم طفلك</h1>
+  <div id="myStoryBox"></div>
+</section>
+
+<section id="favorites" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>❤️ المفضلة</h1>
+  <div class="grid" id="favGrid"></div>
+</section>
+
+<section id="store" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>🛍️ الباقات والأسعار</h1>
+  <div class="notice">الدفع بتحويل <b>أورنج كاش</b> على رقم الإدارة، والطلب بيتسجل بمرجع خاص بيك. القرآن والأذكار وأصوات الحيوانات مجانية دائمًا.</div>
+  <div class="grid two" id="storeGrid"></div>
+</section>
+
+<section id="checkout" class="screen"><div id="checkoutBox"></div></section>
+
+<section id="account" class="screen"><div id="accountBox"></div></section>
+
+<section id="auth" class="screen"><div id="authBox"></div></section>
+
+<section id="parent" class="screen"><div id="parentBox"></div></section>
+
+<section id="admin" class="screen"><div id="adminBox"></div></section>
+
+<section id="about" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>عن MOM-KIDS</h1>
+  <div class="panel">
+    <p>MOM-KIDS منصة عربية للأم والطفل من الولادة حتى 8 سنوات: قصص مصوّرة، تعلم الحروف بأصوات حقيقية للحيوانات، ألعاب ذكاء، تلوين، قرآن وأذكار.</p>
+    <p>القصص والرسومات أصلية ومصنوعة للمنصة. تسجيلات أصوات الحيوانات مسجّلة في الطبيعة ومصادرها مرخّصة، ومكتوب مصدر كل تسجيل في صفحة المصادر.</p>
+    <p>المنصة تحت إشراف ولي الأمر: فيه قفل لولي الأمر على لوحة المتابعة والإدارة، والمحتوى المدفوع بيتفتح على الحساب بعد تأكيد الطلب.</p>
+  </div>
+  <div id="adAbout"></div>
+</section>
+
+<section id="faq" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>الأسئلة الشائعة</h1>
+  <div class="panel" id="faqList"></div>
+  <div id="adFaq"></div>
+</section>
+
+<section id="privacy" class="screen">
+  <button class="btn sm" onclick="MK.go('home')">← الرئيسية</button>
+  <h1>سياسة الخصوصية</h1>
+  <div class="panel">
+    <p>بنجمع أقل قدر من البيانات: بريد إلكتروني وكلمة سر لو عملت حساب، واسم الطفل اللي بتكتبه بنفسك، وسجل الطلبات والنقاط.</p>
+    <p>بيانات الحساب والطلبات محفوظة في قاعدة بيانات المستخدمة (Supabase) ومحمية بصلاحيات على مستوى الصف: كل حساب يشوف بياناته فقط، والإدارة فقط هي اللي تشوف كل الطلبات.</p>
+    <p>مفيش إعلانات على شاشات الأطفال. الإعلانات (لما تتفعّل) بتظهر في صفحات الأم والأسئلة الشائعة والسياسة فقط، وبتكون غير مخصصة (Non-personalized) لأن الموقع موجّه للأطفال.</p>
+    <p>الموقع بيستخدم خدمة إعلانات Google AdSense في الصفحات المذكورة، وGoogle قد تستخدم الكوكيز لعرض الإعلانات. تقدر توقف الإعلانات المخصصة من إعدادات إعلانات Google.</p>
+    <p>مفيش بيع لبيانات المستخدمين، ومفيش مشاركة مع أي طرف تالت غير مزوّد قاعدة البيانات ومزوّد الإعلانات.</p>
+    <p>لطلب حذف الحساب والبيانات: تواصل معنا من صفحة «عن المنصة».</p>
+  </div>
+</section>
+
+<section id="credits" class="screen">
+  <button class="btn sm" onclick="MK.go('animals')">← أصوات الحيوانات</button>
+  <h1>مصادر الأصوات</h1>
+  <p class="muted">كل تسجيل هنا مسجّل في الطبيعة ومصدره وترخيصه مكتوب. مفيش أصوات مصطنعة ولا قراءة آلية.</p>
+  <div class="panel" id="creditList"></div>
+</section>
+
 </main>
-<footer><div class="logo">MOM-KIDS</div><p class="muted">مساحة آمنة للتعلم والمرح مع الأسرة</p><div class="footlinks"><button onclick="go('about')">من نحن</button><button onclick="go('terms')">الشروط والأحكام</button><button onclick="go('privacy')">سياسة الخصوصية</button><button onclick="go('contact')">اتصل بنا</button><button onclick="go('faq')">الأسئلة الشائعة</button></div><p class="small">© MOM-KIDS 2026</p></footer>
 
-<div class="modalbg" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="btn back" onclick="closeModal()">✕ إغلاق</button><div id="modalBody"></div></div></div>
-<script>
-const OWNER_CODE="MK2026"; // للمعاينة المحلية فقط؛ لا تستخدمه لحماية محتوى منشور
-const baseProducts=[
-[1,"games","لعبة الذاكرة","مطابقة الصور وتنمية التركيز.",0,"🃏"],[2,"games","اختبار الألوان","تعلم الألوان من خلال التحديات.",0,"🌈"],[3,"games","مملكة الأشكال","التعرف على الأشكال.",0,"🔺"],[4,"games","أكاديمية الذكاء","تحديات منطق وأنماط وذاكرة بمستويات.",99,"🧠"],
-[5,"stories","الأرنب الشجاع","قصة عن الشجاعة ومساعدة الآخرين.",0,"🐰"],[6,"stories","رحلة النجوم","حكاية عن الفضول والاكتشاف.",0,"⭐"],[7,"stories","سر الغابة العجيبة","قصة متعددة الفصول عن الصداقة.",69,"🌳"],[8,"stories","الأميرة صاحبة القلب الطيب","قصة عن الرحمة والعدل.",69,"👑"],[9,"stories","رحلة إلى مدينة البحار","مغامرة عن حماية البيئة.",89,"🐬"],
-[10,"coloring","ألوان الحيوانات","أنشطة تلوين.",0,"🐼"],[11,"coloring","عالم البحار","رسومات بحرية.",0,"🐠"],[12,"coloring","كتاب المهن","أنشطة للتعرف على المهن.",59,"👩‍⚕️"],
-[13,"learning","تعلم الحروف","بداية ممتعة مع الحروف.",0,"أ"],[14,"learning","تعلم الأرقام","التعرف على الأرقام والعد.",0,"١"],[15,"learning","برنامج تأسيس القراءة","خطة للحروف والمقاطع والكلمات.",199,"📚"],[16,"learning","برنامج الحساب","تدريبات تأسيسية.",179,"➕"],
-[17,"mother","حقيبة تأسيس الطفل","أنشطة منزلية للأم والطفل.",199,"🎒"],[18,"mother","خطة 30 يومًا","أنشطة يومية قابلة للتطبيق.",169,"📅"],[19,"mother","متابعة مهارات الطفل","جدول متابعة المهارات.",119,"📋"]
-].map(x=>({id:x[0],cat:x[1],name:x[2],desc:x[3],price:x[4],icon:x[5]}));
-let products=[...baseProducts,...load("mk_custom",[])],age=load("mk_age",""),points=Number(load("mk_points",0)),activities=Number(load("mk_activities",0)),favorites=load("mk_favorites",[]),owner=false;
-function load(k,d){try{let v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));let el=document.getElementById(id);if(el)el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});if(id==="dashboard")renderDashboard();if(id==="favorites")renderFavorites();if(id==="admin")renderAdmin();if(id==="orders")renderOrders();if(id==="home")renderProducts()}
-function modal(html){document.getElementById("modalBody").innerHTML=html;document.getElementById("modal").classList.add("show")}function closeModal(){document.getElementById("modal").classList.remove("show")}
-function setAge(v){age=v;save("mk_age",v);document.getElementById("ageLabel").textContent=v===""?"لم يتم اختيار العمر":ageText(v);document.getElementById("childAge").value=v;save("mk_age",v)}
-function ageText(v){return {"0":"من الولادة إلى سنة","1":"من سنة إلى سنتين","2":"من 2 إلى 4 سنوات","4":"من 4 إلى 6 سنوات","6":"من 6 إلى 8 سنوات"}[v]||"غير محدد"}
-function renderProducts(){let q=(document.getElementById("homeSearch")?.value||"").toLowerCase().trim();let arr=products.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(q));document.getElementById("productGrid").innerHTML=arr.slice(0,12).map(productCard).join("")||'<div class="empty">لا توجد نتائج.</div>'}
-function productCard(p){return `<div class="card"><div class="cardicon">${p.icon||"📘"}</div><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="actions"><span class="${p.price?"price":"tag"}">${p.price?p.price+" جنيه":"مجاني"}</span><div class="row"><button class="btn" onclick="toggleFav(${p.id})">♡</button><button class="btn primary" onclick="openProduct(${p.id})">${p.price?"التفاصيل":"افتح"}</button></div></div></div>`}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openProduct(id){
- let p=products.find(x=>x.id===id);if(!p)return;
- if(p.price&&!owner){modal(`<h2>🔒 ${esc(p.name)}</h2><p>${esc(p.desc)}</p><p class="price">${p.price} جنيه</p><div class="notice">المحتوى مدفوع. يمكن إرسال طلب، ولن يتم فتحه إلا بعد اعتماد الدفع.</div><button class="btn primary" onclick="buy(${id})">طلب شراء</button>`);return}
- if(!p.price){
-  if(id===1){go("games");memoryGame();return}
-  if(id===2){go("games");colorGame();return}
-  if(id===3){go("games");shapeGame();return}
-  if(id===5||id===6){go("stories");readStory(id);return}
-  if(id===10||id===11){go("coloring");drawColorTemplate(id===10?"animals":"sea");return}
-  if(id===13){go("learning");showText("learningBox","تعلم الحروف","أ: أسد، ب: بطة، ت: تفاحة، ث: ثعلب. انطق كل حرف، ثم ابحث مع ولي أمرك عن شيء يبدأ به.");return}
-  if(id===14){go("learning");showText("learningBox","تعلم الأرقام","١ واحد، ٢ اثنان، ٣ ثلاثة، ٤ أربعة، ٥ خمسة. عد خمس ألعاب أو خمس ثمرات حولك.");return}
-  go(p.cat);return;
- }
- modal(`<h2>${p.icon||"📘"} ${esc(p.name)}</h2><p>${esc(p.desc)}</p><p class="notice">معاينة المالك المؤقتة. المحتوى الكامل المدفوع يُجهز قبل إتاحته للمشتري.</p>`);
-}
-function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save("mk_favorites",favorites);renderProducts();if(document.getElementById("favorites").classList.contains("active"))renderFavorites()}
-function renderFavorites(){document.getElementById("favoritesGrid").innerHTML=products.filter(p=>favorites.includes(p.id)).map(productCard).join("")||'<div class="empty">لم تضف محتوى للمفضلة بعد.</div>'}
-function renderSearch(){let q=document.getElementById("searchPage").value.toLowerCase();document.getElementById("searchResults").innerHTML=products.filter(p=>(p.name+p.desc).toLowerCase().includes(q)).map(productCard).join("")||'<div class="empty">لا توجد نتائج.</div>'}
-function parentGate(dest){modal(`<h2>🔐 تأكيد ولي الأمر</h2><p>أدخل رمز ولي الأمر المحلي الافتراضي 2468.</p><input id="parentPin" class="field" type="password" inputmode="numeric" placeholder="رمز ولي الأمر"><button class="btn primary" onclick="checkParent('${dest}')">متابعة</button><p class="small">هذا قفل واجهة تجريبي فقط، وليس حماية أمنية.</p>`)}
-function checkParent(dest){if(document.getElementById("parentPin").value==="2468"){closeModal();go(dest)}else alert("الرمز غير صحيح")}
-function ownerGate(){modal(`<h2>دخول المالك</h2><p>رمز معاينة المالك المؤقت:</p><input id="ownerPin" class="field" type="password" placeholder="رمز المالك"><button class="btn primary" onclick="checkOwner()">دخول</button><p class="small">رمز داخل الكود وليس حماية حقيقية.</p>`)}
-function checkOwner(){if(document.getElementById("ownerPin").value===OWNER_CODE){owner=true;closeModal();go("admin")}else alert("رمز غير صحيح")}
+<footer>
+  <div><b>MOM-KIDS</b> — عالم الأم والطفل</div>
+  <div class="footlinks">
+    <button onclick="MK.go('about')">عن المنصة</button>
+    <button onclick="MK.go('faq')">الأسئلة الشائعة</button>
+    <button onclick="MK.go('privacy')">الخصوصية</button>
+    <button onclick="MK.go('credits')">مصادر الأصوات</button>
+    <button onclick="MK.go('store')">الأسعار</button>
+  </div>
+  <div class="small" style="margin-top:8px">© 2026 MOM-KIDS</div>
+</footer>
 
-function saveChild(){save("mk_kidname",document.getElementById("kidName").value);alert("تم حفظ الإعدادات على هذا الجهاز فقط.")}
-function renderDashboard(){document.getElementById("kidName").value=load("mk_kidname","");document.getElementById("dashAge").value=age;document.getElementById("points").textContent=points;document.getElementById("homePoints").textContent=points+" نقطة";document.getElementById("activities").textContent=activities;document.getElementById("favoritesCount").textContent=favorites.length;let b=badges();document.getElementById("badgeCount").textContent=b.length;document.getElementById("badges").innerHTML=b.map(x=>`<span class="pill">${x}</span>`).join("")||"ابدأ نشاطًا لتحصل على شارات.";let pct=Math.min(100,points%100);document.getElementById("progressBar").style.width=pct+"%";document.getElementById("homeProgress").style.width=pct+"%";document.getElementById("progressText").textContent=`${points} نقطة — ${Math.floor(points/100)} مستوى مكتمل`;let log=load("mk_log",[]);document.getElementById("activityLog").innerHTML=log.length?log.slice(0,12).map(x=>`<div class="chapter">${esc(x.name)} <span class="small">+${x.pts} نقطة</span></div>`).join(""):"لا توجد أنشطة بعد."}
-function badges(){let b=[];if(activities>=1)b.push("🌱 أول خطوة");if(activities>=5)b.push("⭐ مستكشف نشيط");if(activities>=10)b.push("🏅 بطل التعلم");if(points>=100)b.push("🏆 جامع النقاط");return b}
-function award(name,pts=10){points+=pts;activities++;save("mk_points",points);save("mk_activities",activities);let log=load("mk_log",[]);log.unshift({name,pts,date:Date.now()});save("mk_log",log);renderDashboard()}
-function buy(id){let p=products.find(x=>x.id===id);modal(`<h2>طلب شراء: ${esc(p.name)}</h2><p>السعر: ${p.price} جنيه</p><div class="notice">حوّل المبلغ إلى Orange Cash على الرقم 01208485732 ثم أدخل رقم العملية. لا ترسل الرقم السري أو رمز OTP.</div><label>اسم ولي الأمر</label><input id="buyer" class="field"><label>رقم الهاتف</label><input id="phone" class="field" type="tel"><label>رقم العملية</label><input id="transfer" class="field"><button class="btn primary" onclick="submitOrder(${id})">إرسال الطلب</button>`)}
-function submitOrder(id){let name=document.getElementById("buyer").value.trim(),phone=document.getElementById("phone").value.trim(),transfer=document.getElementById("transfer").value.trim();if(!name||!phone||!transfer){alert("أكمل البيانات المطلوبة");return}let p=products.find(x=>x.id===id),orders=load("mk_orders",[]);orders.unshift({id:Date.now(),name,phone,transfer,product:p.name,price:p.price,status:"قيد المراجعة"});save("mk_orders",orders);closeModal();alert("تم تسجيل الطلب محليًا فقط. لم يصل إلى الإدارة في هذه النسخة.")}
-function renderOrders(){let a=load("mk_orders",[]);document.getElementById("ordersList").innerHTML=a.length?a.map(o=>`<div class="chapter"><b>${esc(o.product)}</b><p>${o.price} جنيه — ${o.status}</p><small>رقم العملية: ${esc(o.transfer)}</small></div>`).join(""):"لا توجد طلبات."}
-function renderAdmin(){document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="chapter">${esc(p.name)} — ${p.price} جنيه <button class="btn danger" onclick="removeProduct(${p.id})">حذف</button></div>`).join("");document.getElementById("adminOrders").innerHTML=load("mk_orders",[]).map(o=>`<div class="chapter">${esc(o.product)} — ${esc(o.name)} — ${esc(o.phone)} — ${esc(o.status)}</div>`).join("")||"لا توجد طلبات."}
-function addProduct(){let name=document.getElementById("newName").value.trim(),desc=document.getElementById("newDesc").value.trim(),cat=document.getElementById("newCat").value,price=Math.max(0,Number(document.getElementById("newPrice").value)||0);if(!name||!desc){alert("اكتب الاسم والوصف");return}let custom=load("mk_custom",[]);custom.push({id:Date.now(),cat,name,desc,price,icon:"📘"});save("mk_custom",custom);products=[...baseProducts,...custom];document.getElementById("newName").value="";document.getElementById("newDesc").value="";renderAdmin();alert("تمت الإضافة محليًا")}
-function removeProduct(id){let custom=load("mk_custom",[]).filter(p=>p.id!==id);save("mk_custom",custom);products=[...baseProducts,...custom];renderAdmin()}
-const stories=[
-{id:5,title:"الأرنب الشجاع",chapters:[["الفصل الأول: الصوت الغريب","في غابة خضراء عاش أرنب صغير اسمه فلفول. كان يحب اللعب قرب بيته، لكنه يخاف الأصوات التي لا يعرفها. ذات صباح سمع صوتًا خلف الشجيرات، فتوقف وفكر: هل أهرب أم أبحث عن السبب؟ تذكر أن الشجاعة ليست غياب الخوف، بل التصرف بحكمة."],["الفصل الثاني: صديق يحتاج المساعدة","اقترب فلفول بهدوء فرأى عصفورًا عالقًا بين الأغصان. طلب مساعدة السلحفاة الحكيمة، وجاءت الحيوانات معًا حتى ساعدوا العصفور على الخروج بأمان. شكرهم العصفور وعاد إلى عشه."],["الفصل الثالث: معنى الشجاعة","عاد فلفول سعيدًا. عرف أن الخوف شعور طبيعي، وأن التفكير وطلب المساعدة أفضل من التهور. ومنذ ذلك اليوم صار يساعد أصدقاءه ولا يخجل من طلب العون عندما يحتاج إليه."]]},
-{id:6,title:"رحلة النجوم",chapters:[["الفصل الأول: أمنية صغيرة","كان سامي يحب النظر إلى السماء ليلًا. سأل أمه عن النجوم، فاقترحت أن يقرآ كتابًا مبسطًا عن الفضاء معًا."],["الفصل الثاني: اكتشاف ممتع","تعرف سامي إلى أن الشمس نجم، وأن القمر يعكس ضوءها. رسم ما تعلمه وسأل عن الكواكب."],["الفصل الثالث: فضول لا ينتهي","صنع سامي مع أسرته لوحة للنظام الشمسي، وتعلم أن السؤال والقراءة يساعدانه على اكتشاف العالم."]] },
-{id:7,title:"سر الغابة العجيبة",chapters:[["الفصل الأول: الخريطة القديمة","وجدت سلمى وآدم وياسين خريطة قديمة في صندوق جدهم. كانت تشير إلى شجرة كبيرة في قلب الغابة. سألوا جدهم عنها، فنصحهم أن يذهبوا نهارًا مع شخص بالغ وألا يبتعدوا عن الطريق."],["الفصل الثاني: الجسر الصغير","وصل الأصدقاء إلى جدول ماء وجسر خشبي يحتاج إلى إصلاح. لم يحاولوا عبوره وحدهم، بل طلبوا مساعدة حارس الغابة. أخبرهم الحارس أن الغابة بيت لكائنات كثيرة، وأن علينا احترامها وعدم إيذائها."],["الفصل الثالث: الكنز الحقيقي","وجدوا الشجرة وتحتها لوحة تقول: كن صديقًا للطبيعة. فهموا أن الكنز هو معرفة كيف نحافظ على الأشجار والماء والحيوانات. عادوا إلى القرية وبدأوا زراعة النباتات مع الجيران."]]},
-{id:8,title:"الأميرة صاحبة القلب الطيب",chapters:[["الفصل الأول: الحديقة الهادئة","كانت الأميرة ليان تحب القراءة والجلوس في حديقة القصر. لاحظت أن أطفال القرية لا يجدون مكانًا هادئًا للقراءة واللعب، ففكرت كيف تساعدهم."],["الفصل الثاني: فكرة ليان","اقترحت فتح الحديقة يومًا كل أسبوع، ووضع كتب وألعاب آمنة فيها. وافق الملك، وشارك أهل القرية في ترتيب المكان وتجهيزه."],["الفصل الثالث: أجمل هدية","أصبحت الحديقة مكانًا يجتمع فيه الأطفال للقراءة والتعاون. فهمت ليان أن قيمة الإنسان ليست فيما يملك، بل في الخير الذي يقدمه للآخرين."]]},
-{id:9,title:"رحلة إلى مدينة البحار",chapters:[["الفصل الأول: رسالة البحر","وصلت إلى مريم رسالة من صديقها البحار يخبرها أن الشاطئ يحتاج إلى عناية. ذهبت مع أسرتها للتعرف على الحياة البحرية."],["الفصل الثاني: الشاطئ النظيف","رأت مريم مخلفات على الشاطئ. علمها والدها ألا تترك القمامة وألا تلمس الكائنات البحرية أو تزعجها. شاركت الأسرة في تنظيف المكان بطريقة آمنة."],["الفصل الثالث: وعد مريم","عادت مريم وقررت الحفاظ على الماء واستخدام سلة المهملات، وتشجيع أصدقائها على حماية البحر. عرفت أن التغيير يبدأ بخطوة صغيرة."]]}
-];
-function renderStories(){document.getElementById("storyGrid").innerHTML=stories.map(s=>`<div class="card"><div class="cardicon">📖</div><h3>${s.title}</h3><p>${s.chapters.length} فصول</p><button class="btn primary" onclick="readStory(${s.id})">اقرأ القصة</button></div>`).join("")}
-function readStory(id){let s=stories.find(x=>x.id===id);let el=document.getElementById("storyReader");el.style.display="block";el.innerHTML=`<h2>${s.title}</h2>`+s.chapters.map(c=>`<div class="chapter"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("")+`<button class="btn green" onclick="award('قراءة '+${JSON.stringify(s.title)},15)">أنهيت القراءة +15 نقطة</button>`;el.scrollIntoView({behavior:"smooth"})}
-function renderLearning(){let items=[["أ","الحروف العربية","أ - أسد، ب - بطة، ت - تفاحة. كرر الحرف بصوت واضح وابحث عن شيء يبدأ به."],["١","الأرقام","١ واحد، ٢ اثنان، ٣ ثلاثة، ٤ أربعة، ٥ خمسة. عد الأشياء حولك."],["🌈","الألوان","الأحمر مثل التفاح، الأصفر مثل الشمس، الأخضر مثل الأوراق، الأزرق مثل السماء."]];document.getElementById("learningGrid").innerHTML=items.map((x,i)=>`<div class="card"><div class="cardicon">${x[0]}</div><h3>${x[1]}</h3><button class="btn" onclick="showText('learningBox',${JSON.stringify(x[1])},${JSON.stringify(x[2])})">ابدأ الدرس</button></div>`).join("")}
-function renderEthics(){let a=[["🤝","الصدق","عندما أخطأ عمر قال الحقيقة، فساعدته أمه على إصلاح ما حدث. الصدق يجعل الآخرين يثقون بنا."],["💝","التعاون","ساعدت ليلى أخاها في ترتيب الألعاب، ثم ساعدها في ترتيب الكتب. بالتعاون انتهيا بسرعة."],["🙏","الاعتذار","إذا أخطأنا نقول: أنا آسف، ونحاول إصلاح ما حدث، ونتعلم ألا نكرر الخطأ."],["🌱","المسؤولية","من المسؤوليات المناسبة للطفل ترتيب ألعابه ووضع كتبه في مكانها بمساعدة الكبار."]];document.getElementById("ethicsGrid").innerHTML=a.map(x=>`<div class="card"><div class="cardicon">${x[0]}</div><h3>${x[1]}</h3><button class="btn" onclick="showText('ethicsBox',${JSON.stringify(x[1])},${JSON.stringify(x[2])})">اقرأ النشاط</button></div>`).join("")}
-function renderLiterature(){let a=[["📖","مفردات عربية","الشجاعة: قوة القلب عند الصعوبات. الكرم: حب العطاء. الأمانة: حفظ الحقوق. المثابرة: الاستمرار في المحاولة."],["🖋️","التعبير والكتابة","اكتب جملة عن أسرتك، ثم جملة عن مدرستك، ثم صف شيئًا تحبه في ثلاث جمل."],["🌼","حكمة اليوم","من جد وجد، ومن زرع حصد. المعنى: من يجتهد ويعمل بجد تزيد فرصته في تحقيق هدفه."]];document.getElementById("literatureGrid").innerHTML=a.map(x=>`<div class="card"><div class="cardicon">${x[0]}</div><h3>${x[1]}</h3><button class="btn" onclick="showText('literatureBox',${JSON.stringify(x[1])},${JSON.stringify(x[2])})">ابدأ</button></div>`).join("")}
-function renderMother(){let a=[["👶","أنشطة الرضع","تحدثي مع طفلك بصوت هادئ، غني له، ابتسمي له، وقدمي ألعابًا آمنة مناسبة لعمره. لا تتركيه وحده أثناء النشاط."],["📅","روتين يومي","خصصي وقتًا للعب الحر والقراءة والحركة والراحة، وعدلي الروتين حسب عمر الطفل واحتياجاته."],["❤️","وقت خاص","اقرئي قصة مع طفلك، استمعي إليه، والعبا لعبة بسيطة، ودعيه يختار النشاط."]];document.getElementById("motherGrid").innerHTML=a.map(x=>`<div class="card"><div class="cardicon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><button class="btn" onclick="award('نشاط '+${JSON.stringify(x[1])},5)">أنجزنا النشاط</button></div>`).join("")}
-function showText(target,title,body){let el=document.getElementById(target);el.innerHTML=`<h2>${title}</h2><p>${body}</p><button class="btn green" onclick="award(${JSON.stringify(title)},10)">أنهيت النشاط +10 نقاط</button>`;el.scrollIntoView({behavior:"smooth",block:"nearest"})}
-const qs=[["إذا كان معك تفاحتان وأخذت واحدة أخرى، كم يصبح معك؟",["٢","٣","٤"],1],["ما الشكل الذي له ثلاثة أضلاع؟",["المثلث","الدائرة","المربع"],0],["ما العدد التالي: ٢، ٤، ٦؟",["٧","٨","١٠"],1],["أي كلمة تبدأ بحرف الباء؟",["أسد","باب","تفاح"],1],["ما الذي نستخدمه لمعرفة الوقت؟",["الساعة","الملعقة","الوسادة"],0]];
-function quizGame(){let i=0,score=0;function draw(){let box=document.getElementById("gameBox");if(i>=qs.length){box.innerHTML=`<h2>انتهى التحدي 🎉</h2><p>نتيجتك ${score} من ${qs.length}</p><button class="btn primary" onclick="quizGame()">أعد اللعب</button>`;if(score>=3)award("اختبار التفكير",20);return}let q=qs[i];box.innerHTML=`<h3>السؤال ${i+1} من ${qs.length}</h3><p>${q[0]}</p>`+q[1].map((v,n)=>`<button class="option" onclick="pick(${n})">${v}</button>`).join("")}window.pick=function(n){if(n===qs[i][2])score++;i++;draw()};draw()}
-function patternGame(){document.getElementById("gameBox").innerHTML='<h2>أكمل النمط</h2><p>٢، ٤، ٦، ؟</p><button class="btn" onclick="patternAnswer(7)">٧</button> <button class="btn" onclick="patternAnswer(8)">٨</button> <button class="btn" onclick="patternAnswer(10)">١٠</button><p id="patternResult"></p>'}
-function patternAnswer(n){document.getElementById("patternResult").textContent=n===8?"إجابة صحيحة! أحسنت 🎉":"حاول مرة أخرى. العدد يزيد بمقدار ٢.";if(n===8)award("لعبة أكمل النمط",10)}
-function colorGame(){let qs2=[["ما لون الموز الناضج؟",["أحمر","أصفر","أزرق"],1],["ما لون العشب غالبًا؟",["أخضر","بنفسجي","أسود"],0],["ما لون السماء في يوم صافٍ؟",["أزرق","برتقالي","وردي"],0]];let i=0,score=0;function draw(){let b=document.getElementById("gameBox");if(i>=qs2.length){b.innerHTML=`<h3>انتهت لعبة الألوان 🎨</h3><p>نتيجتك ${score} من ${qs2.length}</p><button class="btn" onclick="colorGame()">العب مرة أخرى</button>`;if(score===qs2.length)award("اختبار الألوان",10);return}let q=qs2[i];b.innerHTML=`<h3>سؤال ${i+1} من ${qs2.length}</h3><p>${q[0]}</p>`+q[1].map((v,n)=>`<button class="option" onclick="colorPick(${n})">${v}</button>`).join("")}window.colorPick=n=>{if(n===qs2[i][2])score++;i++;draw()};draw()}
-function shapeGame(){let qs2=[["كم ضلعًا للمثلث؟",["٢","٣","٤"],1],["أي شكل ليس له أضلاع؟",["دائرة","مربع","مثلث"],0],["كم ضلعًا للمربع؟",["٣","٤","٥"],1]];let i=0,score=0;function draw(){let b=document.getElementById("gameBox");if(i>=qs2.length){b.innerHTML=`<h3>أحسنت في مملكة الأشكال! 🔺</h3><p>نتيجتك ${score} من ${qs2.length}</p><button class="btn" onclick="shapeGame()">العب مرة أخرى</button>`;if(score===qs2.length)award("مملكة الأشكال",10);return}let q=qs2[i];b.innerHTML=`<h3>سؤال ${i+1} من ${qs2.length}</h3><p>${q[0]}</p>`+q[1].map((v,n)=>`<button class="option" onclick="shapePick(${n})">${v}</button>`).join("")}window.shapePick=n=>{if(n===qs2[i][2])score++;i++;draw()};draw()}
-function drawColorTemplate(kind){clearCanvas();ctx.save();ctx.strokeStyle="#555";ctx.lineWidth=5;ctx.lineCap="round";ctx.lineJoin="round";if(kind==="sea"){ctx.beginPath();ctx.ellipse(360,175,145,85,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(480,175);ctx.lineTo(550,125);ctx.lineTo(550,225);ctx.closePath();ctx.stroke();ctx.beginPath();ctx.arc(285,155,9,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(220,175);ctx.quadraticCurveTo(180,145,155,175);ctx.quadraticCurveTo(180,205,220,175);ctx.stroke();}else{ctx.beginPath();ctx.arc(360,175,105,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(320,150,12,0,Math.PI*2);ctx.arc(400,150,12,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(340,205);ctx.quadraticCurveTo(360,230,380,205);ctx.stroke();ctx.beginPath();ctx.moveTo(290,85);ctx.lineTo(265,35);ctx.lineTo(335,75);ctx.stroke();ctx.beginPath();ctx.moveTo(430,85);ctx.lineTo(455,35);ctx.lineTo(385,75);ctx.stroke();}ctx.restore();document.getElementById("coloring").scrollIntoView({behavior:"smooth"});}
+<nav class="bottombar" id="bottombar"></nav>
+<div class="modalbg" id="modalBg" onclick="if(event.target===this)MK.closeModal()"><div class="modal" id="modalBox"></div></div>
 
-let first=null,matched=0,lock=false;
-function memoryGame(){first=null;matched=0;lock=false;let icons=["🐱","🐶","🦊","🐼","🐸","🦁","🐰","🐵"],deck=[...icons,...icons].sort(()=>Math.random()-.5);document.getElementById("gameBox").innerHTML='<h2>لعبة الذاكرة</h2><p>ابحث عن الأزواج المتطابقة.</p><div class="memory" id="memoryGrid"></div><p id="memoryStatus">الأزواج: 0 من 8</p><button class="btn" onclick="memoryGame()">إعادة</button>';deck.forEach(v=>{let b=document.createElement("button");b.textContent="❔";b.dataset.val=v;b.onclick=()=>flip(b);document.getElementById("memoryGrid").appendChild(b)})}
-function flip(b){if(lock||b.classList.contains("open")||b.dataset.done)return;b.textContent=b.dataset.val;b.classList.add("open");if(!first){first=b;return}if(first.dataset.val===b.dataset.val){first.dataset.done=b.dataset.done="1";first=null;matched++;document.getElementById("memoryStatus").textContent=`الأزواج: ${matched} من 8`;if(matched===8){award("لعبة الذاكرة",20);document.getElementById("memoryStatus").textContent="أحسنت! أكملت اللعبة 🎉"}}else{lock=true;let a=first;first=null;setTimeout(()=>{a.textContent=b.textContent="❔";a.classList.remove("open");b.classList.remove("open");lock=false},750)}}
-const canvas=document.getElementById("canvas"),ctx=canvas.getContext("2d");let drawing=false;function pos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}canvas.addEventListener("pointerdown",e=>{drawing=true;let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});canvas.addEventListener("pointermove",e=>{if(!drawing)return;let p=pos(e);ctx.strokeStyle=document.getElementById("paintColor").value;ctx.lineWidth=7;ctx.lineCap="round";ctx.lineTo(p.x,p.y);ctx.stroke()});window.addEventListener("pointerup",()=>drawing=false);function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height)}function saveCanvas(){let a=document.createElement("a");a.download="mom-kids-drawing.png";a.href=canvas.toDataURL();a.click();award("نشاط الرسم",5)}
-
-const personalStoryTemplates = {
-adventure:{title:"مغامرة في وادي الأسرار",chapters:[
-["الفصل الأول: الخريطة الغامضة",n=>`في صباح جميل، استيقظ ${n} وهو يشعر بالحماس. وجد خريطة صغيرة مرسومًا عليها جبل ونهر ونجمة ذهبية. سأل أسرته عنها، وقرر أن يبدأ رحلة آمنة برفقة شخص بالغ.`],
-["الفصل الثاني: الاختيار الذكي",n=>`وجد ${n} ثلاث بطاقات تدل على طرق مختلفة. فكر قبل الاختيار وسأل الدليل عن الطريق الآمن. ابتسم الدليل وقال: أحسنت، فالمغامرة الجميلة تبدأ بالحذر والتخطيط.`],
-["الفصل الثالث: سر النجمة",n=>`وصل ${n} إلى تل صغير، وهناك وجدوا نجمة ورقية تشير إلى حديقة تحتاج إلى زراعة. ساعد في غرس الشتلات وسقايتها، واكتشف أن أجمل الكنوز هي الأعمال النافعة.`],
-["الفصل الرابع: صديق الطريق",n=>`في طريق العودة قابل ${n} طفلًا يحتاج إلى المساعدة في جمع كتبه. توقف وساعده، ثم تبادلا الحكايات وأصبحا صديقين.`],
-["الفصل الخامس: بطل الحكاية",n=>`عاد ${n} إلى البيت ومعه الخريطة والنجمة. تعلم أن نسأل الكبار، ونختار الطريق الآمن، ونساعد الآخرين، ونحافظ على الطبيعة.`]]},
-kindness:{title:"قلب يصنع الفرق",chapters:[
-["الفصل الأول: صباح مختلف",n=>`لاحظ ${n} أن صديقه حزين. اقترب منه بلطف وسأله إن كان يريد أن يتحدث. عرف أن صديقه فقد لعبته المفضلة.`],
-["الفصل الثاني: فكرة جميلة",n=>`فكر ${n} في طريقة للمساعدة. اقترح أن يبحثا معًا، وطلبا مساعدة المعلمة. عرف أن التعاون يجعل الأمور أسهل.`],
-["الفصل الثالث: فرحة المشاركة",n=>`وجدا اللعبة قرب رف الكتب. فرح الصديق وشكر ${n} على مساعدته. شعر ${n} بالسعادة لأن صديقه أصبح سعيدًا.`],
-["الفصل الرابع: كلمة طيبة",n=>`رأى ${n} طفلًا جديدًا يجلس وحده، فدعاه للعب وعرّفه إلى أصدقائه. تعلم أن الكلمة الطيبة قد تغير يوم إنسان.`],
-["الفصل الخامس: درس لا ينسى",n=>`عرف ${n} أن الطيبة أفعال مثل المشاركة والصدق والاعتذار والمساعدة، ووعد أن يجعل الخير عادة كل يوم.`]]},
-science:{title:"رحلة إلى مدينة النجوم",chapters:[
-["الفصل الأول: سؤال في السماء",n=>`كان ${n} يحب النظر إلى السماء. سأل أسرته عن القمر والنجوم، فبدأوا رحلة تعلم ممتعة عن الفضاء.`],
-["الفصل الثاني: محطة الكواكب",n=>`شاهد ${n} نموذجًا للشمس والكواكب، وتعلم أن الأرض كوكب نعيش عليه، وأن الشمس نجم يمدنا بالضوء والدفء.`],
-["الفصل الثالث: تجربة الظل",n=>`وضع ${n} لعبة قرب ضوء الشمس بمساعدة أحد الكبار، ولاحظ تغير الظل عندما تحركت اللعبة. اكتشف أن الملاحظة تساعدنا على الفهم.`],
-["الفصل الرابع: سؤال جديد",n=>`كتب ${n} سؤالًا جديدًا في دفتره. عرف أن العلماء يطرحون الأسئلة ويبحثون ويجربون، وأن المحاولة تعلمنا.`],
-["الفصل الخامس: عالم صغير",n=>`أنهى ${n} رحلته متحمسًا للقراءة. بدأ مثل العلماء: بسؤال وكتاب وملاحظة وتجربة آمنة.`]]},
-animals:{title:"أصدقاء الغابة",chapters:[
-["الفصل الأول: رسالة العصفور",n=>`سمع ${n} تغريد عصفور، وذهب مع أسرته إلى حديقة الحيوانات ليتعرف على الكائنات وبيئاتها.`],
-["الفصل الثاني: بيت السلحفاة",n=>`شاهد ${n} سلحفاة تتحرك ببطء. تعلم أن لكل مخلوق طريقته في الحركة والحياة.`],
-["الفصل الثالث: لا نؤذي أصدقاءنا",n=>`تعلم ${n} أن الحيوانات تحتاج إلى الهدوء والرعاية، ولا يجوز إيذاؤها أو إزعاجها.`],
-["الفصل الرابع: حارس الطبيعة",n=>`شارك ${n} في نشاط عن نظافة البيئة. عرف أن حماية الأشجار والماء تساعد الكائنات على العيش.`],
-["الفصل الخامس: وعد الأصدقاء",n=>`عاد ${n} وهو يحمل رسمة لحيوانه المفضل، ووعد أن يكون رحيمًا بالحيوانات ويتعلم عنها من مصادر موثوقة.`]]},
-faith:{title:"نور الخير في يومنا",chapters:[
-["الفصل الأول: نية طيبة",n=>`بدأ ${n} يومه بنية أن يفعل شيئًا طيبًا. ذكّرته أسرته أن مساعدة الآخرين واحترامهم من السلوك الحسن.`],
-["الفصل الثاني: أمانة صغيرة",n=>`وجد ${n} قلمًا ليس له، فأعطاه لولي الأمر ليساعده في معرفة صاحبه. تعلم معنى الأمانة.`],
-["الفصل الثالث: شكر النعمة",n=>`تحدث ${n} مع أسرته عن النعم حولهم، واتفقوا أن يشكروا الله ويحافظوا على الماء والطعام.`],
-["الفصل الرابع: رحمة وتعاون",n=>`ساعد ${n} أخاه الأصغر في ترتيب ألعابه وتحدث معه بلطف. عرف أن الرحمة تظهر في تصرفاتنا اليومية.`],
-["الفصل الخامس: يوم مليء بالخير",n=>`تذكر ${n} ما فعله من خير، وتعلم أن الأخلاق الطيبة تحتاج إلى ممارسة كل يوم.`]]}
-};
-
-function startPersonalStoryPurchase(){
- const name=document.getElementById("storyChildName").value.trim();
- if(!name){alert("اكتب اسم الطفل أولًا.");return}
- const length=document.getElementById("storyLength").value;
- const prices={short:49,medium:79,long:129,premium:179};
- const labels={short:"قصة قصيرة باسم الطفل",medium:"قصة متوسطة باسم الطفل",long:"قصة طويلة من 5 فصول باسم الطفل",premium:"إصدار فاخر من 10 فصول باسم الطفل"};
- const price=prices[length]||129;
- const product={id:999,cat:"stories",name:labels[length],desc:"قصة مخصصة يظهر فيها اسم الطفل بطلًا للأحداث.",price,icon:"✨"};
- const old=products.findIndex(p=>p.id===999);
- if(old>=0)products.splice(old,1);
- products.push(product);
- buy(999);
-}
-function createPersonalStory(){
- const name=document.getElementById("storyChildName").value.trim();
- if(!name){alert("اكتب اسم الطفل أولًا");return}
- const friend=document.getElementById("storyFriend").value.trim();
- const genre=document.getElementById("storyGenre").value;
- const trait={brave:"الشجاع",clever:"الذكي",kind:"طيب القلب",curious:"محب الاكتشاف"}[document.getElementById("storyTrait").value];
- const length=document.getElementById("storyLength").value;
- const template=personalStoryTemplates[genre],count=length==="short"?2:length==="medium"?3:length==="premium"?10:5;
- let chapters=template.chapters.slice(0,Math.min(count,5)).map(c=>[c[0],c[1](name)]);
- if(length==="premium"){
-   const extra=[
-    ["الفصل السادس: سؤال جديد",`سأل ${name} نفسه ماذا يمكنه أن يتعلم من الرحلة، ودوّن أفكاره في دفتره.`],
-    ["الفصل السابع: تجربة مفيدة",`جرّب ${name} أن يطبق ما تعلمه بطريقة آمنة، واستعان بأحد الكبار عندما احتاج إلى المساعدة.`],
-    ["الفصل الثامن: مشاركة المعرفة",`حكى ${name} لأسرته وأصدقائه ما اكتشفه، واستمع إلى أفكارهم وأسئلتهم.`],
-    ["الفصل التاسع: موقف يحتاج حكمة",`واجه ${name} موقفًا جديدًا، فتوقف وفكر واختار التصرف اللطيف والآمن.`],
-    ["الفصل العاشر: نهاية وبداية",`عاد ${name} سعيدًا، وعرف أن كل نهاية جميلة يمكن أن تكون بداية لرحلة تعلم جديدة.`]
-   ];
-   chapters=chapters.concat(extra);
- }
- if(friend && chapters.length>1) chapters[1][1]+=` وكان صديقه ${friend} يرافقه ويشجعه.`;
- const story={id:Date.now(),title:template.title+" — بطولة "+name,name,trait,chapters,created:new Date().toLocaleDateString("ar-EG")};
- const saved=load("mk_personal_stories",[]);saved.unshift(story);save("mk_personal_stories",saved);
- renderPersonalStory(story);renderSavedStories();award("إنشاء قصة باسم "+name,10);
-}
-function renderPersonalStory(story){
- const el=document.getElementById("personalStoryResult");el.style.display="block";
- el.innerHTML=`<span class="tag">قصة مخصصة باسم ${esc(story.name)}</span><h2>${esc(story.title)}</h2><p class="muted">بطل القصة: ${esc(story.name)} — ${esc(story.trait)}</p>`+
- story.chapters.map(c=>`<div class="chapter"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join("")+
- `<h3>🌟 ماذا تعلمنا؟</h3><p>فكر مع طفلك: ما أجمل تصرف قام به ${esc(story.name)}؟ ماذا كنت ستفعل لو كنت مكانه؟</p><button class="btn green" onclick="window.print()">طباعة القصة</button> <button class="btn" onclick="deletePersonalStory(${story.id})">حذف من قصصي</button>`;
- el.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function renderSavedStories(){
- const el=document.getElementById("savedStoriesList");if(!el)return;
- const saved=load("mk_personal_stories",[]);
- el.innerHTML=saved.length?saved.map(st=>`<div class="chapter"><b>${esc(st.title)}</b><p class="small">${esc(st.created||"")}</p><button class="btn" onclick="openSavedStory(${st.id})">قراءة</button></div>`).join(""):"لم تحفظ قصصًا بعد.";
-}
-function openSavedStory(id){const st=load("mk_personal_stories",[]).find(x=>x.id===id);if(st)renderPersonalStory(st)}
-function deletePersonalStory(id){save("mk_personal_stories",load("mk_personal_stories",[]).filter(x=>x.id!==id));document.getElementById("personalStoryResult").style.display="none";renderSavedStories()}
-
-
-const EXTRA_GAMES=[["🧩", "أكمل النمط", "أكمل: ٢، ٤، ٦، __. ثم جرّب نمطًا من صنعك."], ["🔢", "عدّ الأشياء", "عدّ ٧ أشياء حولك وقل العدد بصوت واضح."], ["🔍", "ابحث عن المختلف", "اختر ٤ أشياء: ثلاثة متشابهة وواحد مختلف، واشرح السبب."], ["🧠", "لغز الظل", "شيء يتبعك في الضوء ويختفي في الظلام: ما هو؟"], ["🧺", "رتّب حسب الحجم", "رتّب ٥ ألعاب من الأصغر إلى الأكبر."], ["🎨", "تطابق الألوان", "ابحث عن ٣ أشياء حمراء و٣ زرقاء."], ["🔺", "صيد الأشكال", "ابحث عن دائرة ومربع ومثلث في المنزل."], ["🧮", "جمع بسيط", "معك ٣ مكعبات وأضفت ٢؛ كم أصبح العدد؟"], ["🧠", "ذاكرة المكان", "انظر إلى ٥ أشياء، أغمض عينيك واذكرها."], ["🧩", "ما الناقص؟", "ضع ٤ أشياء أمام الطفل ثم أخفِ واحدًا وخمّن الناقص."], ["🔤", "أول حرف", "اذكر ٣ كلمات تبدأ بالحرف الذي تختاره."], ["🐾", "آثار الحيوانات", "طابق صورة الحيوان مع اسمه أو صوته."], ["🧭", "يمين ويسار", "ضع اللعبة يمين الوسادة ثم يسارها."], ["📏", "الأطول والأقصر", "قارن بين ٣ أقلام وحدد الأطول."], ["⏱️", "تحدي الدقيقة", "اجمع ٥ مكعبات ورتبها خلال دقيقة دون استعجال."], ["🧠", "سؤال لماذا؟", "اسأل: لماذا نرتدي المعطف في البرد؟"], ["🔢", "العدد المفقود", "١، ٢، __، ٤، ٥. ما العدد الناقص؟"], ["🧺", "تصنيف الأشياء", "صنّف الألعاب إلى حيوانات ومركبات ومكعبات."], ["🧩", "ابنِ شكلًا", "استخدم المكعبات لصنع جسر أو برج."], ["💡", "حل المشكلة", "كيف تنقل كرة من مكان لآخر دون حملها بيدك؟ اقترح فكرة آمنة."]];
-const EXTRA_COLORING=[["🐘", "الفيل اللطيف", "ارسم فيلًا كبيرًا وأضف له أذنين واسعتين."], ["🐠", "سمكة ملونة", "ارسم سمكة وزيّن جسمها بخطوط ونقاط."], ["🌳", "شجرة العائلة", "ارسم شجرة وأضف أوراقًا وثمارًا."], ["🏠", "بيتي الجميل", "ارسم بيتًا وبابًا ونافذة وحديقة."], ["🚀", "مركبة فضائية", "ارسم صاروخًا ونجومًا وكوكبًا."], ["🌈", "قوس قزح", "ارسم قوس قزح واستخدم ألوانًا مختلفة."], ["🦋", "فراشة متناظرة", "ارسم جناحين متشابهين وزيّنهما."], ["🌻", "زهرة الشمس", "ارسم زهرة كبيرة وأوراقًا خضراء."], ["🐢", "سلحفاة", "ارسم صدفة السلحفاة بأشكال هندسية."], ["🚗", "سيارة", "ارسم سيارة وأضف طريقًا وإشارات."], ["🐦", "عصفور", "ارسم عصفورًا على غصن شجرة."], ["🍎", "سلة فاكهة", "ارسم تفاحة وموزة وبرتقالة."], ["🏖️", "شاطئ البحر", "ارسم شمسًا وموجًا وقلعة رملية."], ["🐱", "قطة صغيرة", "ارسم قطة وأضف شوارب وذيلًا."], ["🦁", "ملك الغابة", "ارسم أسدًا وركّز على شكل لبدته."], ["🌙", "سماء الليل", "ارسم قمرًا ونجومًا وسحبًا."], ["🚂", "قطار", "ارسم قاطرة وثلاث عربات."], ["🏡", "حديقة منزلية", "ارسم أحواض زهور وفراشات."], ["🍉", "بطيخة", "ارسم شريحة بطيخ وبذورًا صغيرة."], ["🧸", "دبدوب", "ارسم دبدوبًا وملابسه المفضلة."]];
-const EXTRA_LEARNING=[["أ", "حرف الألف", "تعرّف على أ وصوته، واذكر كلمة تبدأ به."], ["ب", "حرف الباء", "ردد بَ، بِ، بُ، ثم ابحث عن كلمة تبدأ بب."], ["ت", "حرف التاء", "تعرّف على ت، واذكر: تفاح، تاج."], ["ث", "حرف الثاء", "تدرّب على نطق ث، وابحث عن كلمة مناسبة."], ["ج", "حرف الجيم", "ردد جَ، جِ، جُ، واذكر جملًا."], ["د", "حرف الدال", "اكتب د في الهواء بإصبعك."], ["ر", "حرف الراء", "ميّز صوت ر في كلمات قصيرة."], ["س", "حرف السين", "اذكر كلمات مثل سمكة وشمس."], ["م", "حرف الميم", "تعرّف على م في اسمك أو اسم شخص تحبه."], ["١", "العدد واحد", "اعثر على شيء واحد وارفع إصبعًا واحدًا."], ["٢", "العدد اثنان", "عد شيئين وميّز مفهوم الزوج."], ["٣", "العدد ثلاثة", "صفّ ٣ مكعبات وعدّها."], ["٤", "العدد أربعة", "عدّ أربع خطوات أو أربع ألعاب."], ["٥", "العدد خمسة", "عدّ أصابع يد واحدة."], ["🔴", "الألوان الأساسية", "تعرف على الأحمر والأصفر والأزرق."], ["🔺", "الأشكال", "ميّز الدائرة والمربع والمثلث."], ["🐾", "الحيوانات", "صنّف حيوانات تعيش في البيت وأخرى في المزرعة."], ["🌱", "النباتات", "تعلم أن النبات يحتاج ماءً وضوءًا وهواءً."], ["🌦️", "الطقس", "صف حالة الطقس اليوم: مشمس أم غائم؟"], ["🧼", "النظافة", "تعلم خطوات غسل اليدين بالماء والصابون."]];
-const EXTRA_ETHICS=[["🤝", "الصدق", "قل الحقيقة بلطف، وإذا أخطأت فاطلب المساعدة لإصلاح الخطأ."], ["💗", "الرحمة", "عامل الناس والحيوانات برفق ولا تؤذِ أحدًا."], ["🙏", "الاعتذار", "إذا أخطأت قل: أنا آسف، وحاول إصلاح ما حدث."], ["🎁", "المشاركة", "شارك لعبة مع صديقك بعد الاستئذان."], ["🧹", "المسؤولية", "أعد ألعابك إلى مكانها بعد الانتهاء."], ["🌷", "الكلمة الطيبة", "اختر كلمة لطيفة تقولها لأحد أفراد أسرتك."], ["🕊️", "التسامح", "تحدث بهدوء عندما تختلف مع صديقك."], ["🧡", "احترام الكبير", "استمع بأدب وتحدث بصوت مناسب."], ["👂", "حسن الاستماع", "انتظر حتى ينتهي الآخر من الكلام."], ["🧸", "الرفق بالممتلكات", "حافظ على كتبك وألعابك وأدوات الآخرين."], ["⏰", "احترام الوقت", "حاول إنهاء نشاطك في الوقت المتفق عليه."], ["🌿", "المحافظة على البيئة", "ضع المخلفات في سلة المهملات."], ["🫶", "مساعدة الآخرين", "اسأل من حولك إن كان يحتاج إلى مساعدة آمنة."], ["😊", "الابتسامة", "استقبل أسرتك بابتسامة وكلمة طيبة."], ["🧑‍🤝‍🧑", "التعاون", "شارك في ترتيب المائدة مع شخص بالغ."], ["🔐", "الأمانة", "أعد الشيء الذي ليس ملكك إلى صاحبه."], ["🧘", "ضبط الغضب", "توقف وخذ نفسًا هادئًا واطلب المساعدة."], ["🌟", "التواضع", "افرح بإنجازك دون السخرية من الآخرين."], ["💬", "الاستئذان", "اطلب الإذن قبل استخدام أغراض غيرك."], ["🙏", "الشكر", "قل شكرًا عندما يقدم لك أحد مساعدة."]];
-const EXTRA_LITERATURE=[["📚", "مفردات الأسرة", "اكتب أسماء ٥ أفراد أو أدوار في الأسرة."], ["✍️", "جملة عن نفسي", "اكتب جملة تبدأ بـ: أنا أحب..."], ["🔤", "مرادف الكلمة", "ابحث عن كلمة قريبة من معنى سعيد."], ["🔎", "ضد الكلمة", "ما عكس طويل؟ وما عكس سريع؟"], ["📝", "وصف صورة", "صف صورة في ٣ جمل واضحة."], ["📖", "قراءة قصيرة", "اقرأ جملة قصيرة بصوت واضح مع ولي الأمر."], ["🗣️", "احكِ موقفًا", "احكِ موقفًا سعيدًا حدث لك اليوم."], ["🌼", "كلمات مهذبة", "استخدم: من فضلك، شكرًا، بعد إذنك."], ["🔠", "رتب الحروف", "رتب حروف اسمك بمساعدة ولي الأمر."], ["🧠", "أكمل الجملة", "أحب فصل الشتاء لأن... أكمل السبب."], ["🖋️", "علامة الاستفهام", "اكتب سؤالًا ينتهي بعلامة ؟"], ["📘", "عنوان قصة", "اختر عنوانًا لقصة عن صديقين."], ["🪶", "كلمة جديدة", "تعلم كلمة جديدة واستخدمها في جملة."], ["🗒️", "قائمة صغيرة", "اكتب ٣ أشياء تحتاجها في نزهة."], ["🎭", "حوار قصير", "اكتب حوارًا من سطرين بين قطة وعصفور."], ["🧩", "كلمات متشابهة", "اذكر كلمتين تبدآن بالحرف نفسه."], ["🌟", "حكمة ومعناها", "اشرح معنى: من جد وجد."], ["🧾", "ترتيب الأحداث", "رتب: استيقظ، تناول الإفطار، ذهب للمدرسة."], ["📣", "تحدث بثقة", "قدم نفسك في ٣ جمل قصيرة."], ["📔", "مذكراتي", "اكتب شيئًا تعلمته اليوم."]];
-const EXTRA_MOTHER=[["👶", "حديث الوجه للرضيع", "ابتسمي وتحدثي مع رضيعك بهدوء وهو مستيقظ وتحت إشرافك."], ["🎵", "أغنية هادئة", "غني لرضيعك بصوت لطيف وراقبي تفاعله."], ["📖", "قراءة مصورة", "اعرضي كتابًا مصورًا مناسبًا للعمر وسمّي الصور."], ["🖐️", "استكشاف آمن", "قدمي خامة آمنة كبيرة غير قابلة للبلع ليلمسها الطفل تحت مراقبتك."], ["🪞", "مرآة آمنة", "اجلسي مع طفلك أمام مرآة آمنة وابتسمي له."], ["🧸", "لعبة الاختباء", "أخفي لعبة جزئيًا ثم أظهريها للطفل الأكبر سنًا."], ["🗣️", "تبادل الأصوات", "كرري أصوات طفلك وتحدثي معه كحوار بسيط."], ["🤲", "تدليك لطيف", "اتّبعي إرشادات مختص الرعاية لتدليك لطيف مناسب للرضيع."], ["🌤️", "وقت هادئ", "اختاري وقتًا هادئًا بعيدًا عن الضوضاء والضوء المزعج."], ["🧺", "سلة الاكتشاف", "للطفل الأكبر: سلة بأشياء كبيرة آمنة وتحت مراقبة مباشرة."], ["🚶", "مشي وملاحظة", "تمشيا في مكان آمن وسمّيا الأشياء التي ترونها."], ["🧱", "بناء المكعبات", "ابنوا برجًا بسيطًا معًا ثم عدّوا المكعبات."], ["🍎", "تسمية الطعام", "سمّي الأطعمة وقدمي الطعام المناسب للعمر وفق إرشاد المختص."], ["🛁", "روتين الاستحمام", "اجعلي الاستحمام هادئًا وآمنًا ولا تتركي الطفل وحده أبدًا."], ["🌙", "تهيئة النوم", "اتبعي روتينًا هادئًا وثابتًا يناسب عمر الطفل."], ["🧸", "ترتيب الألعاب", "اطلبي من الطفل الأكبر وضع لعبتين في السلة."], ["🎨", "ألوان معًا", "اختارا لونًا وسمّيا أشياء بهذا اللون."], ["💞", "وقت خاص", "خصصي عشر دقائق للعب يقودها الطفل."], ["👏", "تقليد الحركات", "صفقي أو لوحي بيدك ودعي الطفل يقلدك حسب قدرته."], ["📅", "لوحة الروتين", "استخدمي صورًا بسيطة لتوضيح وقت اللعب والقراءة والراحة."]];
-const EXTRA_STORIES=[["🐻", "الدب الذي شارك عسلَه", "تعلم دب صغير أن المشاركة تجعل الأصدقاء سعداء."], ["🐦", "العصفور الذي تعلم الصبر", "انتظر العصفور حتى أصبح عشه قويًا وآمنًا."], ["🌳", "الشجرة الصديقة", "اعتنى الأطفال بشجرة حديقتهم حتى كبرت."], ["🐢", "سباق السلحفاة", "اكتشفت السلحفاة أن التدرج والمثابرة مهمان."], ["🦊", "الثعلب الصادق", "أعاد الثعلب شيئًا وجده إلى صاحبه."], ["🌧️", "يوم المطر", "تعلم الأصدقاء كيف يستعدون للمطر بأمان."], ["🚲", "الدراجة الجديدة", "تعلم طفل أن يتدرب في مكان آمن وبمساعدة الكبار."], ["🐬", "الدلفين المتعاون", "ساعد الدلفين أصدقاءه على حماية البحر."], ["⭐", "نجمة في السماء", "سألت طفلة أسرتها عن النجوم وبدأت رحلة معرفة."], ["🧹", "البيت المرتب", "تعاون أفراد الأسرة في ترتيب المنزل."], ["🐜", "النملة المجتهدة", "تعلم الصغير قيمة العمل الجماعي."], ["🌻", "زهرة لا تستسلم", "نمت زهرة صغيرة مع الماء والضوء والعناية."], ["🦉", "البومة الحكيمة", "تعلمت البومة أن تستمع قبل أن تحكم."], ["🎈", "المنطاد الملون", "اكتشف الأصدقاء أهمية اتباع قواعد السلامة."], ["🐱", "القطة والنافذة", "طلبت القطة المساعدة بدلًا من المخاطرة."], ["📚", "كتاب الأسرار", "وجد طفل كتابًا مليئًا بأسئلة العلوم."], ["🧤", "القفاز المفقود", "ساعدت الأسرة طفلًا في العثور على قفازه."], ["🌍", "رحلة حول الأرض", "تعرف الأصدقاء إلى البيئات المختلفة."], ["🧩", "القطعة الأخيرة", "تعلم الفريق أن لكل فرد دورًا مهمًا."], ["💌", "رسالة شكر", "كتب طفل رسالة شكر لشخص ساعده."]];
-const HADITH_20=[["إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى.", "صحيح البخاري (1)، وصحيح مسلم (1907).", "نتعلم أن نبدأ أعمال الخير بنية طيبة."], ["المسلم من سلم المسلمون من لسانه ويده.", "صحيح البخاري (10)، وصحيح مسلم (40).", "لا نؤذي الناس بالكلام أو الفعل."], ["لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه.", "صحيح البخاري (13)، وصحيح مسلم (45).", "نتمنى الخير للآخرين كما نتمناه لأنفسنا."], ["من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت.", "صحيح البخاري (6018)، وصحيح مسلم (47).", "نفكر قبل الكلام ونختار الكلمات الطيبة."], ["الطهور شطر الإيمان.", "صحيح مسلم (223).", "النظافة والطهارة من الأمور المهمة في حياة المسلم."], ["والكلمة الطيبة صدقة.", "صحيح البخاري (2989)، وصحيح مسلم (1009).", "الكلام اللطيف عمل خير."], ["الحياء شعبة من الإيمان.", "صحيح البخاري (9)، وصحيح مسلم (35).", "الحياء خلق جميل يدفعنا إلى الأدب."], ["من لا يَرحم لا يُرحم.", "صحيح البخاري (5997)، وصحيح مسلم (2318).", "نرحم الصغير ونرفق بالناس."], ["يسّروا ولا تعسّروا، وبشّروا ولا تنفّروا.", "صحيح البخاري (69)، وصحيح مسلم (1734).", "نكون لطفاء ونساعد الآخرين على التعلم."], ["الدين النصيحة.", "صحيح مسلم (55).", "النصيحة تكون بمحبة وصدق وأدب."], ["لا تغضب.", "صحيح البخاري (6116).", "نتعلم تهدئة أنفسنا عند الغضب."], ["إن الله رفيق يحب الرفق في الأمر كله.", "صحيح مسلم (2593).", "نستخدم اللين والرفق في تعاملنا."], ["من سلك طريقًا يلتمس فيه علمًا سهّل الله له به طريقًا إلى الجنة.", "صحيح مسلم (2699).", "طلب العلم عبادة عظيمة."], ["خيركم من تعلم القرآن وعلمه.", "صحيح البخاري (5027).", "نتعلم القرآن ونعلمه بأدب وإتقان."], ["كلكم راعٍ وكلكم مسؤول عن رعيته.", "صحيح البخاري (893)، وصحيح مسلم (1829).", "كل إنسان مسؤول عن الأمانة التي عنده."], ["لا تحقرن من المعروف شيئًا.", "صحيح مسلم (2626).", "لا نقلل من أي عمل خير مهما كان صغيرًا."], ["إن الله كتب الإحسان على كل شيء.", "صحيح مسلم (1955).", "نحسن في أعمالنا ونتعامل برحمة."], ["المؤمن للمؤمن كالبنيان يشد بعضه بعضًا.", "صحيح البخاري (481)، وصحيح مسلم (2585).", "نتعاون وندعم بعضنا."], ["أحب الأعمال إلى الله أدومها وإن قل.", "صحيح البخاري (6464)، وصحيح مسلم (783).", "الاستمرار على العمل الصالح أفضل من الانقطاع."], ["من كان في حاجة أخيه كان الله في حاجته.", "صحيح البخاري (2442)، وصحيح مسلم (2580).", "مساعدة الآخرين خلق عظيم."]];
-const SURAH_NAMES=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
-function renderSimpleActivities(target,items,kind){
- const el=document.getElementById(target); if(!el)return;
- el.innerHTML=items.map((x,i)=>`<div class="card"><div class="cardicon">${x[0]}</div><h3>${i+1}. ${esc(x[1])}</h3><p>${esc(x[2])}</p><button class="btn primary" onclick="openActivity('${kind}',${i})">ابدأ النشاط</button></div>`).join("");
-}
-function openActivity(kind,i){
- const map={games:EXTRA_GAMES,coloring:EXTRA_COLORING,learning:EXTRA_LEARNING,ethics:EXTRA_ETHICS,literature:EXTRA_LITERATURE,mother:EXTRA_MOTHER};
- const x=map[kind][i];
- const safeTitle=esc(x[1]), safeBody=esc(x[2]);
- const extra=kind==="coloring"?"افتح مساحة الرسم أعلى الصفحة ونفّذ الفكرة ثم احفظ رسومتك.":kind==="mother"?"نفّذي النشاط مع مراعاة عمر الطفل وسلامته، ولا تتركي الرضيع دون مراقبة مباشرة.":"";
- modal(`<h2>${safeTitle}</h2><p>${safeBody}</p><p>${extra}</p><button class="btn primary" onclick="closeModal();award('إنجاز '+${JSON.stringify(x[1])},10)">أنجزت النشاط +10 نقاط</button>`);
- if(kind==="coloring"){document.getElementById("paintColor").value=["#e78ca9","#66b7d1","#e9b84d","#76b88a","#9678c8"][i%5];}
-}
-function renderExpandedLibraries(){
- renderSimpleActivities("gameActivities",EXTRA_GAMES,"games");
- renderSimpleActivities("coloringActivities",EXTRA_COLORING,"coloring");
- renderSimpleActivities("learningExtra",EXTRA_LEARNING,"learning");
- renderSimpleActivities("ethicsExtra",EXTRA_ETHICS,"ethics");
- renderSimpleActivities("literatureExtra",EXTRA_LITERATURE,"literature");
- renderSimpleActivities("motherExtra",EXTRA_MOTHER,"mother");
- const sg=document.getElementById("storyGrid");
- if(sg){
-  const base=stories.map(st=>`<div class="card"><div class="cardicon">📖</div><h3>${esc(st.title)}</h3><p>${st.chapters.length} فصول</p><button class="btn primary" onclick="readStory(${st.id})">اقرأ القصة</button></div>`).join("");
-  const extra=EXTRA_STORIES.map((st,i)=>`<div class="card"><div class="cardicon">📚</div><h3>${esc(st[1])}</h3><p>${esc(st[2])}</p><button class="btn primary" onclick="openExtraStory(${i})">اقرأ</button></div>`).join("");
-  sg.innerHTML=base+extra;
- }
- renderHadith();
- renderSurahs();
-}
-function openExtraStory(i){
- const st=EXTRA_STORIES[i],el=document.getElementById("storyReader");
- el.style.display="block";
- el.innerHTML=`<h2>${esc(st[1])}</h2><p>${esc(st[2])}</p><p>اسأل طفلك: ماذا تعلمت من القصة؟ وكيف تطبق هذه الفكرة اليوم؟</p><button class="btn green" onclick="award('قراءة قصة قصيرة',10)">أنهيت القراءة</button>`;
- el.scrollIntoView({behavior:"smooth"});
-}
-function renderHadith(){
- const el=document.getElementById("hadithGrid");if(!el)return;
- el.innerHTML=HADITH_20.map((h,i)=>`<div class="card"><div class="cardicon">🌙</div><h3>الحديث ${i+1}</h3><p style="line-height:2;font-weight:700">${esc(h[0])}</p><p class="small">المصدر: ${esc(h[1])}</p><p>${esc(h[2])}</p></div>`).join("");
-}
-function renderSurahs(){
- const el=document.getElementById("surahGrid");if(!el)return;
- el.innerHTML=SURAH_NAMES.map((n,i)=>`<div class="card"><div class="cardicon">📖</div><h3>${i+1}. سورة ${n}</h3><button class="btn primary" onclick="loadSurah(${i+1})">عرض السورة</button></div>`).join("");
-}
-function filterSurahs(){
- const q=(document.getElementById("quranSearch")?.value||"").trim();
- document.querySelectorAll("#surahGrid .card").forEach((c)=>{c.style.display=c.textContent.includes(q)?"":"none"});
-}
-async function loadSurah(num){
- const box=document.getElementById("quranBox");
- box.innerHTML="<p>جارٍ تحميل السورة من مصدر القرآن الكريم...</p>";
- try{
-  const response=await fetch("https://api.alquran.cloud/v1/surah/"+num);
-  if(!response.ok)throw new Error("network");
-  const json=await response.json();
-  if(json.code!==200||!json.data)throw new Error("data");
-  const surah=json.data;
-  box.innerHTML=`<h2>سورة ${esc(surah.name)}</h2><p class="small">عدد الآيات: ${surah.numberOfAyahs} — ${esc(surah.revelationType==="Meccan"?"مكية":"مدنية")}</p><div style="font-size:20px;line-height:2.3;text-align:justify">${surah.ayahs.map(a=>esc(a.text)+" ۝("+a.numberInSurah+")").join(" ")}</div>`;
-  box.scrollIntoView({behavior:"smooth",block:"start"});
- }catch(e){
-  box.innerHTML="<p>تعذر تحميل نص السورة. تأكد من اتصال الإنترنت ثم حاول مرة أخرى. أسماء السور الـ114 موجودة في القائمة.</p><button class='btn' onclick='loadSurah("+num+")'>إعادة المحاولة</button>";
- }
-}
-
-document.getElementById("childAge").value=age;document.getElementById("ageLabel").textContent=age===""?"لم يتم اختيار العمر":ageText(age);
-renderProducts();renderStories();renderSavedStories();renderLearning();renderEthics();renderLiterature();renderMother();renderDashboard();renderExpandedLibraries();
-</script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
